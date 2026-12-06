@@ -1,0 +1,184 @@
+{
+    "version": 1,
+    "pan": {
+        "x": 4.731183052062988,
+        "y": 4.731183052062988
+    },
+    "zoom": 0.7347670197486877,
+    "snapToGrid": true,
+    "showMinimap": true,
+    "nodes": [
+        {
+            "nodeKey": "root/vision_3d_sensor#0",
+            "position": {
+                "x": 444.0,
+                "y": 48.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/fatigue_tick#1",
+            "position": {
+                "x": 444.0,
+                "y": 146.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#2/patrol_home#0",
+            "position": {
+                "x": 840.0,
+                "y": 244.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#2/use_campfire_slot#1",
+            "position": {
+                "x": 840.0,
+                "y": 342.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#2/engage_hfsm#2",
+            "position": {
+                "x": 840.0,
+                "y": 440.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#2",
+            "position": {
+                "x": 444.0,
+                "y": 342.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root",
+            "position": {
+                "x": 48.0,
+                "y": 178.6666717529297
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#2/engage_hfsm#2/__entry",
+            "position": {
+                "x": 44.0,
+                "y": 80.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#2/engage_hfsm#2/__anystate",
+            "position": {
+                "x": 44.0,
+                "y": 220.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#2/engage_hfsm#2/state:sc_inv01",
+            "position": {
+                "x": 362.0,
+                "y": 35.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#2/engage_hfsm#2/state:sc_cmb02",
+            "position": {
+                "x": 826.8653564453125,
+                "y": 34.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#2/engage_hfsm#2/state:sc_ret03",
+            "position": {
+                "x": 267.1346740722656,
+                "y": 376.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#1/patrol_home#0",
+            "position": {
+                "x": 640.0,
+                "y": 156.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#1/use_campfire_slot#1",
+            "position": {
+                "x": 640.0,
+                "y": 272.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#1/engage_hfsm#2",
+            "position": {
+                "x": 640.0,
+                "y": 388.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_brain_utility#1",
+            "position": {
+                "x": 340.0,
+                "y": 272.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/fatigue_tick#2",
+            "position": {
+                "x": 340.0,
+                "y": 504.0
+            },
+            "note": "",
+            "collapsed": false
+        }
+    ],
+    "cameras": [
+        {
+            "scopeKey": "root",
+            "pan": {
+                "x": 4.731183052062988,
+                "y": 4.731183052062988
+            },
+            "zoom": 0.7347670197486877
+        },
+        {
+            "scopeKey": "root/guard_brain_utility#2/engage_hfsm#2",
+            "pan": {
+                "x": 271.94696044921875,
+                "y": 333.5008544921875
+            },
+            "zoom": 1.383641242980957
+        }
+    ],
+    "groups": []
+}

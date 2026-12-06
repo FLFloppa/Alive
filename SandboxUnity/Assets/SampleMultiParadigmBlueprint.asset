@@ -1,0 +1,195 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfcfd717f85f5b4c94f069119978349, type: 3}
+  m_Name: SampleMultiParadigmBlueprint
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveBlueprintAsset
+  rootNode:
+    rid: 2935744562052202694
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2935744562052202694
+      type: {class: UtilitySelectorNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: hunter_utility_root
+        minThreshold: 0.001
+        options:
+        - optionId: Rest at Campfire
+          useFactScore: 1
+          scoreFact:
+            library: {fileID: 11400000, guid: 46d35793525788649a1f74f2d62cbc32, type: 2}
+            keyId: huntersample.fatigue_b045ad
+            cachedDisplayName: HunterSample/Fatigue
+          curveMode: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 1
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 1
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          constantScore: 0.5
+          weight: 1
+          inertiaBonus: 0.15
+          cooldownSeconds: 0
+          activity:
+            rid: 2935744562052202695
+        - optionId: Hunt Target
+          useFactScore: 1
+          scoreFact:
+            library: {fileID: 11400000, guid: 46d35793525788649a1f74f2d62cbc32, type: 2}
+            keyId: huntersample.threat_level_c78d74
+            cachedDisplayName: HunterSample/Threat Level
+          curveMode: 0
+          customCurve:
+            serializedVersion: 2
+            m_Curve:
+            - serializedVersion: 3
+              time: 0
+              value: 0
+              inSlope: 0
+              outSlope: 1
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            - serializedVersion: 3
+              time: 1
+              value: 1
+              inSlope: 1
+              outSlope: 0
+              tangentMode: 0
+              weightedMode: 0
+              inWeight: 0
+              outWeight: 0
+            m_PreInfinity: 2
+            m_PostInfinity: 2
+            m_RotationOrder: 4
+          constantScore: 0.5
+          weight: 1
+          inertiaBonus: 0.12
+          cooldownSeconds: 0
+          activity:
+            rid: 2935744562052202696
+    - rid: 2935744562052202695
+      type: {class: UseSmartObjectNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: use_campfire
+        smartTag:
+          library: {fileID: 11400000, guid: 46d35793525788649a1f74f2d62cbc32, type: 2}
+          keyId: huntersample.campfire_rest_b9f2c9
+          cachedDisplayName: HunterSample/Campfire Rest
+        autoApproachViaNavMesh: 1
+        approachSpeed: 4
+        arrivalDistance: 1.6
+        approachActivity:
+          rid: -2
+    - rid: 2935744562052202696
+      type: {class: FsmNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: hunt_hfsm
+        initialStateGuid: 4b642d2e
+        states:
+        - stateGuid: 4b642d2e
+          displayName: Investigate
+          isTerminal: 0
+          activity:
+            rid: 2935744562052202697
+        - stateGuid: da3da81a
+          displayName: Combat
+          isTerminal: 0
+          activity:
+            rid: 2935744562052202698
+        transitions:
+        - fromStateGuid: 4b642d2e
+          toStateGuid: da3da81a
+          triggerKind: 0
+          boolFact:
+            library: {fileID: 11400000, guid: 46d35793525788649a1f74f2d62cbc32, type: 2}
+            keyId: huntersample.has_target_5ecb7d
+            cachedDisplayName: HunterSample/Has Target
+          floatFact:
+            library: {fileID: 0}
+            keyId: 
+            cachedDisplayName: 
+          floatComparison: 0
+          floatThreshold: 0.3
+          intSignal:
+            library: {fileID: 0}
+            keyId: 
+            cachedDisplayName: 
+          vector3Signal:
+            library: {fileID: 0}
+            keyId: 
+            cachedDisplayName: 
+          completionKind: 0
+          interruptMode: 0
+    - rid: 2935744562052202697
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: search_last_pos
+        durationSeconds: 1
+    - rid: 2935744562052202698
+      type: {class: BtSelectorNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: combat_bt
+        reactiveReevaluate: 1
+        children:
+        - rid: 2935744562052202699
+        - rid: 2935744562052202700
+    - rid: 2935744562052202699
+      type: {class: AcquireTokenNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: claim_flank_token
+        token:
+          library: {fileID: 11400000, guid: 46d35793525788649a1f74f2d62cbc32, type: 2}
+          keyId: huntersample.flank_slot_d53ac1
+          cachedDisplayName: HunterSample/Flank Slot
+        maxHoldSeconds: 0
+        child:
+          rid: 2935744562052202701
+    - rid: 2935744562052202700
+      type: {class: SequenceNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: fallback_chase
+        failurePolicy: 0
+        children:
+        - rid: 2935744562052202702
+    - rid: 2935744562052202701
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: execute_flank
+        durationSeconds: 1
+    - rid: 2935744562052202702
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: chase_step
+        durationSeconds: 1

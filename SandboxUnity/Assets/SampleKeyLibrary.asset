@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 320ce101f5813d342aaf1f92d2fb4fd5, type: 3}
+  m_Name: SampleKeyLibrary
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveKeyLibraryAsset
+  domainName: HunterSample
+  entries:
+  - stableId: huntersample.has_target_5ecb7d
+    displayName: Has Target
+    group: Perception
+    description: True while enemy is visible or remembered
+    kind: 0
+    persistence: 0
+  - stableId: huntersample.threat_level_c78d74
+    displayName: Threat Level
+    group: Combat
+    description: 0..1 perceived threat score
+    kind: 1
+    persistence: 0
+  - stableId: huntersample.fatigue_b045ad
+    displayName: Fatigue
+    group: Needs
+    description: 0..1 tiredness driving campfire rest
+    kind: 1
+    persistence: 0
+  - stableId: huntersample.campfire_rest_b9f2c9
+    displayName: Campfire Rest
+    group: World
+    description: Rest smart object tag
+    kind: 20
+    persistence: 0
+  - stableId: huntersample.flank_slot_d53ac1
+    displayName: Flank Slot
+    group: Squad
+    description: Tactical flanking token
+    kind: 21
+    persistence: 0

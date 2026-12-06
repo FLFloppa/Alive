@@ -1,0 +1,27 @@
+{
+  "name": "com.alive.llm",
+  "version": "0.1.0",
+  "displayName": "Alive LLM Cognition",
+  "description": "Non-blocking LLM reasoning activities with cancellation, staleness checks, and safe main-thread result delivery.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "llm",
+    "agent",
+    "async",
+    "tools"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

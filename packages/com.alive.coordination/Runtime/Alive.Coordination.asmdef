@@ -1,0 +1,16 @@
+{
+  "name": "Alive.Coordination",
+  "rootNamespace": "Alive.Coordination",
+  "references": [
+    "Alive.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

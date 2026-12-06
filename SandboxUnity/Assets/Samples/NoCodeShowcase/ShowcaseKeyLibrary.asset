@@ -1,0 +1,130 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 320ce101f5813d342aaf1f92d2fb4fd5, type: 3}
+  m_Name: ShowcaseKeyLibrary
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveKeyLibraryAsset
+  domainName: Showcase
+  entries:
+  - stableId: showcase.has_target_8ed957
+    displayName: Has Target
+    group: Perception
+    description: True while InteractiveTarget is visible
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.target_position_332110
+    displayName: Target Position
+    group: Perception
+    description: Last seen target world position
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.target_distance_a80927
+    displayName: Target Distance
+    group: Perception
+    description: Distance to visible target
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.threat_level_30c114
+    displayName: Threat Level
+    group: Combat
+    description: 0..1 perceived danger level
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.fatigue_66f174
+    displayName: Fatigue
+    group: Needs
+    description: 0..1 tiredness driving Campfire Rest
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.health_2f8b87
+    displayName: Health
+    group: Vitals
+    description: 0..1 health (<0.3 triggers ForceAbort Retreat)
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.tactical_spot_eeea58
+    displayName: Tactical Spot
+    group: Tactics
+    description: EQS chosen flank position
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.campfire_rest_7f575f
+    displayName: Campfire Rest
+    group: World
+    description: Rest & warm up Smart Object
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.flank_token_e157f6
+    displayName: Flank Token
+    group: Squad
+    description: Squad flanking attack token
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.alert_pulse_1fc9b9
+    displayName: Alert Pulse
+    group: Signals
+    description: Manual or scripted alert impulse
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: showcase.target_position_c2c989
+    displayName: Target Position
+    group: Perception
+    description: Last seen target world position
+    keyTypeId: fact:unity.vector3
+    persistence: 0
+  - stableId: showcase.target_distance_0dcadc
+    displayName: Target Distance
+    group: Perception
+    description: Distance to visible target
+    keyTypeId: fact:float
+    persistence: 0
+  - stableId: showcase.threat_level_b6709c
+    displayName: Threat Level
+    group: Combat
+    description: 0..1 perceived danger level
+    keyTypeId: fact:float
+    persistence: 0
+  - stableId: showcase.fatigue_21f1cd
+    displayName: Fatigue
+    group: Needs
+    description: 0..1 tiredness driving Campfire Rest
+    keyTypeId: fact:float
+    persistence: 0
+  - stableId: showcase.health_501ec6
+    displayName: Health
+    group: Vitals
+    description: 0..1 health (<0.3 triggers ForceAbort Retreat)
+    keyTypeId: fact:float
+    persistence: 0
+  - stableId: showcase.tactical_spot_fe0b5f
+    displayName: Tactical Spot
+    group: Tactics
+    description: EQS chosen flank position
+    keyTypeId: fact:unity.vector3
+    persistence: 0
+  - stableId: showcase.campfire_rest_2ec37e
+    displayName: Campfire Rest
+    group: World
+    description: Rest & warm up Smart Object
+    keyTypeId: smartobjects:tag
+    persistence: 0
+  - stableId: showcase.flank_token_f5429c
+    displayName: Flank Token
+    group: Squad
+    description: Squad flanking attack token
+    keyTypeId: coordination:token
+    persistence: 0
+  - stableId: showcase.alert_pulse_ae1edf
+    displayName: Alert Pulse
+    group: Signals
+    description: Manual or scripted alert impulse
+    keyTypeId: signal:int
+    persistence: 0

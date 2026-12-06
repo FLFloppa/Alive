@@ -1,0 +1,20 @@
+{
+  "name": "Alive.Unity.Editor",
+  "rootNamespace": "Alive.Unity.Editor",
+  "references": [
+    "Alive.Core",
+    "Alive.Scheduling",
+    "Alive.Unity"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

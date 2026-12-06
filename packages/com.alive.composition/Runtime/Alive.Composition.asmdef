@@ -1,0 +1,16 @@
+{
+  "name": "Alive.Composition",
+  "rootNamespace": "Alive.Composition",
+  "references": [
+    "Alive.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

@@ -1,0 +1,704 @@
+/* Alive Studio Unified Design System (UI Toolkit) — Dark Theme */
+
+.alive-window {
+    background-color: #11141A;
+    color: #E6ECF5;
+    font-size: 11px;
+}
+
+/* ==================== GLOBAL CONTROL NORMALIZATION (CONTROL NORMALIZATION) ==================== */
+
+.alive-window .unity-button {
+    background-color: #212734;
+    border-width: 1px;
+    border-color: #323B4D;
+    border-radius: 5px;
+    color: #DCE4F0;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.1s;
+}
+
+.alive-window .unity-button:hover {
+    background-color: #2B3344;
+    border-color: #4D5D7A;
+    color: #FFFFFF;
+}
+
+.alive-window .unity-button:active {
+    background-color: #1C222E;
+}
+
+.alive-window .unity-button:disabled {
+    opacity: 0.42;
+}
+
+.alive-window .unity-base-text-field__input,
+.alive-window .unity-popup-field__input,
+.alive-window .unity-enum-field__input,
+.alive-window .unity-object-field__input {
+    background-color: #131720;
+    border-width: 1px;
+    border-color: #2A3242;
+    border-radius: 4px;
+    color: #E6ECF5;
+}
+
+.alive-window .unity-base-text-field__input:hover,
+.alive-window .unity-popup-field__input:hover,
+.alive-window .unity-enum-field__input:hover,
+.alive-window .unity-object-field__input:hover {
+    border-color: #43516B;
+}
+
+.alive-window .unity-base-text-field__input:focus,
+.alive-window .unity-popup-field__input:focus {
+    border-color: #4F86DB;
+}
+
+.alive-window .unity-base-field__label {
+    color: #96A3B8;
+    min-width: 84px;
+}
+
+.alive-window .unity-composite-field__field .unity-base-field__label,
+.alive-window .unity-vector3-field .unity-float-field__label,
+.alive-window .unity-vector2-field .unity-float-field__label,
+.alive-window .unity-bounds-field .unity-float-field__label {
+    min-width: 14px;
+    width: auto;
+    padding-right: 3px;
+    margin-right: 0px;
+}
+
+.alive-window .unity-bounds-field__center-field .unity-base-field__label,
+.alive-window .unity-bounds-field__extents-field .unity-base-field__label {
+    min-width: 52px;
+}
+
+.alive-window .unity-bounds-field__center-field .unity-float-field__label,
+.alive-window .unity-bounds-field__extents-field .unity-float-field__label {
+    min-width: 14px;
+}
+
+.alive-window .unity-toggle__label {
+    min-width: auto;
+    padding-right: 6px;
+}
+
+.alive-compact-field .unity-base-field__label {
+    min-width: auto;
+    padding-right: 6px;
+    margin-right: 0px;
+}
+
+.alive-no-label .unity-base-field__label,
+.alive-no-label .alive-key-label {
+    display: none;
+    min-width: 0px;
+}
+
+/* ==================== TOOLBAR & BREADCRUMBS ==================== */
+
+.alive-toolbar {
+    background-color: #161A22;
+    border-bottom-width: 1px;
+    border-bottom-color: #252C39;
+    padding-left: 8px;
+    padding-right: 8px;
+    min-height: 34px;
+    align-items: center;
+    flex-direction: row;
+}
+
+.alive-toolbar .unity-toolbar-button,
+.alive-toolbar .unity-toolbar-toggle {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    border-radius: 5px;
+    color: #C4D0E2;
+    height: 24px;
+    margin-left: 2px;
+    margin-right: 2px;
+    padding-left: 8px;
+    padding-right: 8px;
+    font-size: 11px;
+    -unity-text-align: middle-center;
+    transition-property: background-color, border-color, color;
+    transition-duration: 0.1s;
+}
+
+.alive-toolbar .unity-toolbar-button:hover,
+.alive-toolbar .unity-toolbar-toggle:hover {
+    background-color: #242B38;
+    border-color: #364156;
+    color: #FFFFFF;
+}
+
+.alive-toolbar .unity-toolbar-toggle:checked {
+    background-color: #1F324D;
+    border-color: #4678C4;
+    color: #E8F2FF;
+}
+
+.alive-window .unity-toolbar-search-field,
+.alive-toolbar .unity-toolbar-search-field {
+    background-color: #11151D;
+    border-width: 1px;
+    border-color: #2A3242;
+    border-radius: 5px;
+    height: 24px;
+    min-height: 24px;
+    max-height: 24px;
+    margin-left: 4px;
+    margin-right: 4px;
+    padding-left: 4px;
+    padding-right: 2px;
+    align-items: center;
+}
+
+.alive-window .unity-toolbar-search-field:hover,
+.alive-toolbar .unity-toolbar-search-field:hover {
+    border-color: #43516B;
+}
+
+.alive-window .unity-toolbar-search-field .unity-base-text-field__input,
+.alive-window .unity-search-field-base__text-field .unity-base-text-field__input {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0px;
+    border-radius: 0px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+    padding-left: 2px;
+    padding-right: 2px;
+    margin: 0px;
+    color: #E6ECF5;
+}
+
+.alive-window .unity-button.unity-search-field-base__search-button,
+.alive-window .unity-search-field-base__search-button {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    max-width: 14px;
+    min-height: 14px;
+    max-height: 14px;
+    margin-left: 2px;
+    margin-right: 4px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding: 0px;
+    border-width: 0px;
+    border-radius: 0px;
+    background-color: rgba(0, 0, 0, 0);
+    align-self: center;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.alive-window .unity-button.unity-search-field-base__cancel-button,
+.alive-window .unity-search-field-base__cancel-button {
+    width: 14px;
+    height: 14px;
+    min-width: 14px;
+    max-width: 14px;
+    min-height: 14px;
+    max-height: 14px;
+    margin-left: 2px;
+    margin-right: 3px;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding: 0px;
+    border-width: 0px;
+    border-radius: 3px;
+    background-color: rgba(0, 0, 0, 0);
+    align-self: center;
+    -unity-background-scale-mode: scale-to-fit;
+}
+
+.alive-window .unity-button.unity-search-field-base__cancel-button:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+    border-width: 0px;
+}
+
+.alive-window .unity-button.unity-search-field-base__cancel-button--off,
+.alive-window .unity-search-field-base__cancel-button--off {
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 0px;
+    opacity: 0;
+}
+
+.alive-toolbar-sep {
+    width: 1px;
+    height: 18px;
+    background-color: #2A3242;
+    margin-left: 6px;
+    margin-right: 6px;
+}
+
+.alive-toolbar-pill {
+    background-color: #1D2330;
+    border-width: 1px;
+    border-color: #2F384A;
+    border-radius: 12px;
+    height: 24px;
+    padding-left: 10px;
+    padding-right: 10px;
+    color: #B4C1D6;
+    font-size: 11px;
+}
+
+.alive-toolbar-pill:hover {
+    background-color: #262E3F;
+    border-color: #4B5B78;
+    color: #FFFFFF;
+}
+
+.alive-breadcrumbs {
+    flex-direction: row;
+    align-items: center;
+    height: 28px;
+    padding-left: 10px;
+    padding-right: 10px;
+    background-color: #141820;
+    border-bottom-width: 1px;
+    border-bottom-color: #222835;
+}
+
+.alive-window .unity-button.alive-breadcrumb-btn {
+    height: 20px;
+    font-size: 10.5px;
+    padding-left: 9px;
+    padding-right: 9px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    background-color: #1C212C;
+    border-width: 1px;
+    border-color: #2B3344;
+    border-radius: 10px;
+    color: #B5C2D6;
+}
+
+.alive-window .unity-button.alive-breadcrumb-btn:hover {
+    background-color: #252C3B;
+    border-color: #465470;
+    color: #FFFFFF;
+}
+
+.alive-window .unity-button.alive-breadcrumb-btn--active {
+    background-color: #1F314A;
+    border-color: #4678C4;
+    color: #FFFFFF;
+    -unity-font-style: bold;
+}
+
+/* ==================== SIDEBAR, SPLIT VIEW & TABS ==================== */
+
+.alive-sidebar {
+    min-width: 260px;
+    background-color: #161A22;
+    border-left-width: 1px;
+    border-left-color: #252C38;
+    padding: 8px;
+    flex-direction: column;
+}
+
+.alive-window .unity-two-pane-split-view__dragline-anchor {
+    background-color: #252C38;
+}
+
+.alive-window .unity-two-pane-split-view__dragline {
+    background-color: rgba(79, 134, 219, 0);
+    transition-property: background-color;
+    transition-duration: 0.12s;
+}
+
+.alive-window .unity-two-pane-split-view__dragline:hover {
+    background-color: #4F86DB;
+}
+
+.alive-tabs-row {
+    flex-direction: row;
+    margin-bottom: 8px;
+    background-color: #101319;
+    border-radius: 6px;
+    padding: 2px;
+    border-width: 1px;
+    border-color: #232A37;
+}
+
+.alive-window .unity-button.alive-tab-btn {
+    flex-grow: 1;
+    height: 24px;
+    font-size: 11px;
+    border-width: 0px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0);
+    color: #8A97AD;
+    margin: 0px;
+    padding: 0px;
+}
+
+.alive-window .unity-button.alive-tab-btn:hover {
+    color: #E6ECF5;
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.alive-window .unity-button.alive-tab-btn--active {
+    background-color: #243248;
+    color: #FFFFFF;
+    -unity-font-style: bold;
+}
+
+.alive-window .unity-button.alive-tab-btn--live {
+    background-color: #163C29;
+    color: #C9F7DC;
+    -unity-font-style: bold;
+}
+
+.alive-statusbar {
+    height: 24px;
+    padding-left: 10px;
+    padding-right: 10px;
+    -unity-text-align: middle-left;
+    font-size: 10.5px;
+    background-color: #12151C;
+    border-top-width: 1px;
+    border-top-color: #222835;
+    color: #8A96AB;
+}
+
+/* ==================== CANVAS FLOATING HUD & MINIMAP ==================== */
+
+.alive-canvas-hud {
+    position: absolute;
+    left: 14px;
+    bottom: 14px;
+    flex-direction: row;
+    align-items: center;
+    background-color: rgba(22, 26, 34, 0.90);
+    border-width: 1px;
+    border-color: #2E3647;
+    border-radius: 8px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 4px;
+    padding-bottom: 4px;
+}
+
+.alive-window .unity-button.alive-hud-btn {
+    height: 22px;
+    font-size: 10.5px;
+    padding-left: 7px;
+    padding-right: 7px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    margin-left: 2px;
+    margin-right: 2px;
+    border-radius: 5px;
+    background-color: rgba(0, 0, 0, 0);
+    border-width: 1px;
+    border-color: rgba(0, 0, 0, 0);
+    color: #B8C4D8;
+}
+
+.alive-window .unity-button.alive-hud-btn:hover {
+    background-color: #283040;
+    border-color: #3D4A62;
+    color: #FFFFFF;
+}
+
+.alive-window .unity-button.alive-hud-btn--active {
+    background-color: #203452;
+    border-color: #4678C4;
+    color: #E8F2FF;
+}
+
+.alive-minimap {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    width: 184px;
+    height: 118px;
+    background-color: rgba(16, 20, 27, 0.90);
+    border-width: 1px;
+    border-color: #2D3546;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* ==================== GRAPH CARDS & BADGES ==================== */
+
+.alive-node-card {
+    background-color: #1B202A;
+    border-radius: 8px;
+    border-width: 1px;
+    border-color: #2D3546;
+    overflow: hidden;
+    transition-property: border-color, background-color;
+    transition-duration: 0.1s;
+}
+
+.alive-node-card:hover {
+    background-color: #202633;
+    border-color: #424E66;
+}
+
+.alive-node-card--muted {
+    opacity: 0.45;
+}
+
+.alive-node-card--dimmed {
+    opacity: 0.52;
+}
+
+.alive-node-pill {
+    font-size: 10px;
+    color: #B4C1D6;
+    background-color: rgba(11, 14, 20, 0.58);
+    border-radius: 4px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 3px;
+    padding-bottom: 3px;
+    margin-top: 4px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.alive-node-actions {
+    flex-direction: row;
+    align-items: center;
+    margin-top: 5px;
+    padding-top: 4px;
+    border-top-width: 1px;
+    border-top-color: rgba(255, 255, 255, 0.06);
+}
+
+.alive-window .unity-button.alive-mini-btn {
+    height: 20px;
+    font-size: 10px;
+    padding-left: 6px;
+    padding-right: 6px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    margin-right: 3px;
+    margin-left: 0px;
+    border-radius: 4px;
+    background-color: #242B39;
+    border-width: 1px;
+    border-color: #353F54;
+    color: #D2DCEB;
+}
+
+.alive-window .unity-button.alive-mini-btn:hover {
+    background-color: #303A4D;
+    border-color: #546685;
+    color: #FFFFFF;
+}
+
+/* ==================== SEMANTIC BUTTONS, CHIPS & CARDS ==================== */
+
+.alive-window .unity-button.alive-primary-btn {
+    height: 27px;
+    font-size: 11.5px;
+    -unity-font-style: bold;
+    border-radius: 6px;
+    background-color: #2A5EAD;
+    border-width: 1px;
+    border-color: #4A82D6;
+    color: #FFFFFF;
+    margin-bottom: 6px;
+}
+
+.alive-window .unity-button.alive-primary-btn:hover {
+    background-color: #356EC4;
+    border-color: #6398E8;
+}
+
+.alive-window .unity-button.alive-secondary-btn {
+    height: 26px;
+    font-size: 11px;
+    border-radius: 6px;
+    background-color: #1F2532;
+    border-width: 1px;
+    border-color: #333D52;
+    color: #D0D9E8;
+    margin-bottom: 5px;
+}
+
+.alive-window .unity-button.alive-secondary-btn:hover {
+    background-color: #283041;
+    border-color: #4D5E7D;
+    color: #FFFFFF;
+}
+
+.alive-window .unity-button.alive-btn-success,
+.alive-toolbar .unity-toolbar-button.alive-btn-success {
+    background-color: #1A4933;
+    border-color: #2E8A5E;
+    color: #D7FBE7;
+}
+
+.alive-window .unity-button.alive-btn-success:hover,
+.alive-toolbar .unity-toolbar-button.alive-btn-success:hover {
+    background-color: #215B40;
+    border-color: #3CA875;
+    color: #FFFFFF;
+}
+
+.alive-window .unity-button.alive-btn-warn,
+.alive-toolbar .unity-toolbar-button.alive-btn-warn {
+    background-color: #433217;
+    border-color: #9A712C;
+    color: #FCE6B8;
+}
+
+.alive-window .unity-button.alive-btn-warn:hover,
+.alive-toolbar .unity-toolbar-button.alive-btn-warn:hover {
+    background-color: #543E1C;
+    border-color: #BA8B3A;
+    color: #FFFFFF;
+}
+
+.alive-window .unity-button.alive-btn-danger,
+.alive-toolbar .unity-toolbar-button.alive-btn-danger {
+    background-color: #441E22;
+    border-color: #96424A;
+    color: #FCD5D8;
+}
+
+.alive-window .unity-button.alive-btn-danger:hover,
+.alive-toolbar .unity-toolbar-button.alive-btn-danger:hover {
+    background-color: #57252B;
+    border-color: #BA535D;
+    color: #FFFFFF;
+}
+
+.alive-window .unity-button.alive-chip {
+    height: 20px;
+    font-size: 10px;
+    padding-left: 8px;
+    padding-right: 8px;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    margin-right: 4px;
+    border-radius: 10px;
+    background-color: #1B212D;
+    border-width: 1px;
+    border-color: #2E3647;
+    color: #8C99B0;
+}
+
+.alive-window .unity-button.alive-chip:hover {
+    background-color: #252D3D;
+    color: #E2EAF6;
+}
+
+.alive-window .unity-button.alive-chip--active {
+    background-color: #22344F;
+    border-color: #4C80CC;
+    color: #EDF4FF;
+    -unity-font-style: bold;
+}
+
+.alive-empty-card {
+    width: 396px;
+    padding: 22px;
+    background-color: #181D27;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: #2C3445;
+}
+
+.alive-empty-title {
+    font-size: 15px;
+    -unity-font-style: bold;
+    color: #F2F6FC;
+    margin-bottom: 6px;
+}
+
+.alive-empty-desc {
+    font-size: 11px;
+    color: #8D99AE;
+    white-space: normal;
+    margin-bottom: 14px;
+}
+
+.alive-section-card {
+    background-color: #191E28;
+    border-radius: 7px;
+    border-width: 1px;
+    border-color: #272F3F;
+    padding: 8px;
+    margin-bottom: 7px;
+}
+
+.alive-section-title {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: #B4C2D8;
+    margin-bottom: 5px;
+}
+
+.alive-badge-pill {
+    font-size: 9px;
+    -unity-font-style: bold;
+    border-radius: 4px;
+    padding-left: 5px;
+    padding-right: 5px;
+    padding-top: 1px;
+    padding-bottom: 1px;
+}
+
+/* ==================== GROUP COMMENT BOXES ==================== */
+
+.alive-group-box {
+    position: absolute;
+    border-radius: 10px;
+    border-width: 1px;
+    overflow: hidden;
+}
+
+.alive-group-header {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 10px;
+    padding-right: 6px;
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+
+.alive-group-title {
+    font-size: 11px;
+    -unity-font-style: bold;
+    color: #E6ECF5;
+}
+
+/* ==================== INSPECTOR & SCENE OVERLAY SURFACES ==================== */
+
+.alive-inspector-root {
+    background-color: #141820;
+    border-radius: 7px;
+    border-width: 1px;
+    border-color: #252C38;
+    padding: 8px;
+    margin-top: 2px;
+    margin-bottom: 4px;
+}
+
+.alive-overlay-root {
+    background-color: #141820;
+    padding: 8px;
+    width: 244px;
+}
+
+.alive-overlay-root .alive-section-card {
+    padding: 6px;
+    margin-bottom: 6px;
+}

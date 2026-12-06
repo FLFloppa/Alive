@@ -1,0 +1,28 @@
+{
+  "name": "com.alive.serialization.memorypack",
+  "version": "0.1.0",
+  "displayName": "Alive Serialization (MemoryPack)",
+  "description": "Fast binary runtime snapshot serialization powered by MemoryPack.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "serialization",
+    "memorypack",
+    "binary",
+    "snapshot"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0",
+    "com.cysharp.memorypack": "1.22.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

@@ -1,0 +1,135 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Core", "dotnet\Alive.Core\Alive.Core.csproj", "{A11F0001-0001-4000-8000-000000000001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Composition", "dotnet\Alive.Composition\Alive.Composition.csproj", "{A11F0001-0002-4000-8000-000000000002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.FSM", "dotnet\Alive.FSM\Alive.FSM.csproj", "{A11F0001-0003-4000-8000-000000000003}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.BehaviorTree", "dotnet\Alive.BehaviorTree\Alive.BehaviorTree.csproj", "{A11F0001-0004-4000-8000-000000000004}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Utility", "dotnet\Alive.Utility\Alive.Utility.csproj", "{A11F0001-0005-4000-8000-000000000005}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Intents", "dotnet\Alive.Intents\Alive.Intents.csproj", "{A11F0001-0006-4000-8000-000000000006}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.LLM", "dotnet\Alive.LLM\Alive.LLM.csproj", "{A11F0001-0007-4000-8000-000000000007}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Serialization.Json", "dotnet\Alive.Serialization.Json\Alive.Serialization.Json.csproj", "{A11F0001-0008-4000-8000-000000000008}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Serialization.MemoryPack", "dotnet\Alive.Serialization.MemoryPack\Alive.Serialization.MemoryPack.csproj", "{A11F0001-0009-4000-8000-000000000009}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Scheduling", "dotnet\Alive.Scheduling\Alive.Scheduling.csproj", "{A11F0001-0010-4000-8000-000000000010}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Perception", "dotnet\Alive.Perception\Alive.Perception.csproj", "{A11F0001-0011-4000-8000-000000000011}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Coordination", "dotnet\Alive.Coordination\Alive.Coordination.csproj", "{A11F0001-0012-4000-8000-000000000012}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.SmartObjects", "dotnet\Alive.SmartObjects\Alive.SmartObjects.csproj", "{A11F0001-0013-4000-8000-000000000013}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.SpatialQuery", "dotnet\Alive.SpatialQuery\Alive.SpatialQuery.csproj", "{A11F0001-0014-4000-8000-000000000014}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.GOAP", "dotnet\Alive.GOAP\Alive.GOAP.csproj", "{A11F0001-0015-4000-8000-000000000015}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.LLM.OpenAI", "dotnet\Alive.LLM.OpenAI\Alive.LLM.OpenAI.csproj", "{A11F0001-0016-4000-8000-000000000016}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Navigation", "dotnet\Alive.Navigation\Alive.Navigation.csproj", "{A11F0001-0017-4000-8000-000000000017}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Core.Tests", "dotnet\Alive.Core.Tests\Alive.Core.Tests.csproj", "{A11F0001-1001-4000-8000-000000001001}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Composition.Tests", "dotnet\Alive.Composition.Tests\Alive.Composition.Tests.csproj", "{A11F0001-1002-4000-8000-000000001002}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Alive.Integration.Tests", "dotnet\Alive.Integration.Tests\Alive.Integration.Tests.csproj", "{A11F0001-1003-4000-8000-000000001003}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{A11F0001-0001-4000-8000-000000000001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0001-4000-8000-000000000001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0001-4000-8000-000000000001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0001-4000-8000-000000000001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0002-4000-8000-000000000002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0002-4000-8000-000000000002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0002-4000-8000-000000000002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0002-4000-8000-000000000002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0003-4000-8000-000000000003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0003-4000-8000-000000000003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0003-4000-8000-000000000003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0003-4000-8000-000000000003}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0004-4000-8000-000000000004}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0004-4000-8000-000000000004}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0004-4000-8000-000000000004}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0004-4000-8000-000000000004}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0005-4000-8000-000000000005}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0005-4000-8000-000000000005}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0005-4000-8000-000000000005}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0005-4000-8000-000000000005}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0006-4000-8000-000000000006}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0006-4000-8000-000000000006}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0006-4000-8000-000000000006}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0006-4000-8000-000000000006}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0007-4000-8000-000000000007}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0007-4000-8000-000000000007}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0007-4000-8000-000000000007}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0007-4000-8000-000000000007}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0008-4000-8000-000000000008}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0008-4000-8000-000000000008}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0008-4000-8000-000000000008}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0008-4000-8000-000000000008}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0009-4000-8000-000000000009}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0009-4000-8000-000000000009}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0009-4000-8000-000000000009}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0009-4000-8000-000000000009}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0010-4000-8000-000000000010}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0010-4000-8000-000000000010}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0010-4000-8000-000000000010}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0010-4000-8000-000000000010}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0011-4000-8000-000000000011}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0011-4000-8000-000000000011}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0011-4000-8000-000000000011}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0011-4000-8000-000000000011}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0012-4000-8000-000000000012}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0012-4000-8000-000000000012}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0012-4000-8000-000000000012}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0012-4000-8000-000000000012}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0013-4000-8000-000000000013}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0013-4000-8000-000000000013}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0013-4000-8000-000000000013}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0013-4000-8000-000000000013}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0014-4000-8000-000000000014}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0014-4000-8000-000000000014}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0014-4000-8000-000000000014}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0014-4000-8000-000000000014}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0015-4000-8000-000000000015}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0015-4000-8000-000000000015}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0015-4000-8000-000000000015}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0015-4000-8000-000000000015}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0016-4000-8000-000000000016}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0016-4000-8000-000000000016}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0016-4000-8000-000000000016}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0016-4000-8000-000000000016}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-0017-4000-8000-000000000017}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-0017-4000-8000-000000000017}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-0017-4000-8000-000000000017}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-0017-4000-8000-000000000017}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-1001-4000-8000-000000001001}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-1001-4000-8000-000000001001}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-1001-4000-8000-000000001001}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-1001-4000-8000-000000001001}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-1002-4000-8000-000000001002}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-1002-4000-8000-000000001002}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-1002-4000-8000-000000001002}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-1002-4000-8000-000000001002}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A11F0001-1003-4000-8000-000000001003}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A11F0001-1003-4000-8000-000000001003}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A11F0001-1003-4000-8000-000000001003}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A11F0001-1003-4000-8000-000000001003}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

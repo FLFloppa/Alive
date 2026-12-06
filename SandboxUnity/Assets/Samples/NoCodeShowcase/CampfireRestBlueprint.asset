@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfcfd717f85f5b4c94f069119978349, type: 3}
+  m_Name: CampfireRestBlueprint
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveBlueprintAsset
+  rootNode:
+    rid: 2935744566736979231
+  references:
+    version: 2
+    RefIds:
+    - rid: 2935744566736979231
+      type: {class: SequenceNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: campfire_rest_sequence
+        failurePolicy: 0
+        children:
+        - rid: 2935744566736979232
+        - rid: 2935744566736979233
+        - rid: 2935744566736979234
+    - rid: 2935744566736979232
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: warm_up_at_fire
+        durationSeconds: 1
+    - rid: 2935744566736979233
+      type: {class: SetFloatFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: restore_stamina
+        targetFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.fatigue_21f1cd
+          cachedDisplayName: Showcase/Fatigue
+        value: 0
+        addAsDelta: 0
+        continuousPerSecond: 0
+        clamp01: 1
+        writeScope: 1
+    - rid: 2935744566736979234
+      type: {class: SetFloatFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: restore_health
+        targetFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.health_501ec6
+          cachedDisplayName: Showcase/Health
+        value: 1
+        addAsDelta: 0
+        continuousPerSecond: 0
+        clamp01: 1
+        writeScope: 1

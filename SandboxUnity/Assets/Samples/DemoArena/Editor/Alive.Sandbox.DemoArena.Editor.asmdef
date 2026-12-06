@@ -1,0 +1,23 @@
+{
+  "name": "Alive.Sandbox.DemoArena.Editor",
+  "rootNamespace": "Alive.Sandbox.DemoArena.Editor",
+  "references": [
+    "Alive.Core",
+    "Alive.SmartObjects",
+    "Alive.Unity",
+    "Alive.Unity.Editor",
+    "Alive.Sandbox.DemoArena",
+    "Unity.AI.Navigation"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

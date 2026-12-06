@@ -1,0 +1,26 @@
+{
+  "name": "com.alive.scheduling",
+  "version": "0.1.0",
+  "displayName": "Alive Scheduling & AI-LOD",
+  "description": "Frame-budgeted agent scheduling with sleep hints and distance/importance AI-LOD policies.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "scheduling",
+    "lod",
+    "time-slicing"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

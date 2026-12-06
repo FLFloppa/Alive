@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 110" width="472" height="110" fill="none">
+  <!-- Bold geometric "A" with integrated centered QRS heartbeat crossbar -->
+  <polygon points="24,86 60,18 74,18 110,86 95.5,86 67,31 38.5,86" fill="#E11D48"/>
+  <path d="M40 71 L53 71 L58 78 L67 51 L76 78 L81 71 L94 71" stroke="#E11D48" stroke-width="5.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Full-height sans-serif "l / I" (Al doubles as AI) -->
+  <rect x="122" y="18" width="13.5" height="68" rx="1.5" fill="#E11D48"/>
+
+  <!-- Crisp geometric "ive" -->
+  <rect x="154" y="39" width="12.5" height="47" rx="1.5" fill="#111318"/>
+  <rect x="154" y="18" width="12.5" height="12.5" rx="1.5" fill="#E11D48"/>
+  <path d="M180 39 L193.5 39 L206.5 72 L219.5 39 L233 39 L212.5 86 L200.5 86 Z" fill="#111318"/>
+  <path d="M242 62.5 C242 48.2 252 38.5 267 38.5 C281.5 38.5 290.5 47.8 290.5 61.8 L290.5 65.5 L254.5 65.5 C255.8 72.8 260.8 76.5 268.2 76.5 C273.8 76.5 277.8 74.5 280.8 71.2 L288.5 77.5 C283.8 83.2 276.5 86.5 267.5 86.5 C252 86.5 242 77 242 62.5 Z M278.2 57 C277.2 50.8 273.2 47.2 266.8 47.2 C260.2 47.2 255.8 50.8 254.8 57 Z" fill="#111318"/>
+
+  <!-- Subtle heartbeat monitor tail -->
+  <path d="M308 71 L384 71 L389 78 L397 54 L405 78 L410 71 L446 71" stroke="#CBD5E1" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="446" cy="71" r="3.6" fill="#E11D48"/>
+  <text x="308" y="47" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.2" font-weight="600" letter-spacing="2.1" fill="#64748B">GAME AI ENGINE</text>
+</svg>

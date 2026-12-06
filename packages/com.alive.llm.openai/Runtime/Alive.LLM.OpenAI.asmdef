@@ -1,0 +1,17 @@
+{
+  "name": "Alive.LLM.OpenAI",
+  "rootNamespace": "Alive.LLM.OpenAI",
+  "references": [
+    "Alive.Core",
+    "Alive.LLM"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

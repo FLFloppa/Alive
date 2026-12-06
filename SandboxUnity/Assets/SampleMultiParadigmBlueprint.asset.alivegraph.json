@@ -1,0 +1,273 @@
+{
+    "version": 1,
+    "pan": {
+        "x": 212.0,
+        "y": 217.0
+    },
+    "zoom": 1.0799999237060547,
+    "snapToGrid": true,
+    "showMinimap": true,
+    "nodes": [
+        {
+            "nodeKey": "root/use_campfire#0",
+            "position": {
+                "x": 390.1851806640625,
+                "y": 7.59259033203125
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/search_last_pos#0",
+            "position": {
+                "x": 620.0,
+                "y": 152.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/combat_bt#1/claim_flank_token#0/execute_flank#0",
+            "position": {
+                "x": 1200.0,
+                "y": 264.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/combat_bt#1/claim_flank_token#0",
+            "position": {
+                "x": 910.0,
+                "y": 264.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/combat_bt#1/fallback_chase#1/chase_step#0",
+            "position": {
+                "x": 1200.0,
+                "y": 376.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/combat_bt#1/fallback_chase#1",
+            "position": {
+                "x": 910.0,
+                "y": 376.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/combat_bt#1",
+            "position": {
+                "x": 620.0,
+                "y": 320.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1",
+            "position": {
+                "x": 391.1111145019531,
+                "y": 256.370361328125
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root",
+            "position": {
+                "x": 40.0,
+                "y": 138.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/use_campfire#0/parallel#0",
+            "position": {
+                "x": 643.0,
+                "y": -88.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/use_campfire#0/parallel#0/repeat_forever#0",
+            "position": {
+                "x": 923.0,
+                "y": -210.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/use_campfire#0/parallel#0/repeat_forever#0/3d_vision_sensor#0",
+            "position": {
+                "x": 1229.0,
+                "y": -387.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/__entry",
+            "position": {
+                "x": 44.0,
+                "y": 80.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/__anystate",
+            "position": {
+                "x": 44.0,
+                "y": 220.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/state:871802b8",
+            "position": {
+                "x": 280.0,
+                "y": 81.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/state:a8351133",
+            "position": {
+                "x": 40.0,
+                "y": 98.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/state:a8351133/claim_flank_token#0/execute_flank#0",
+            "position": {
+                "x": 640.0,
+                "y": 40.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/state:a8351133/claim_flank_token#0",
+            "position": {
+                "x": 340.0,
+                "y": 40.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/state:a8351133/fallback_chase#1/chase_step#0",
+            "position": {
+                "x": 640.0,
+                "y": 156.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/state:a8351133/fallback_chase#1",
+            "position": {
+                "x": 340.0,
+                "y": 156.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/state:4b642d2e",
+            "position": {
+                "x": 280.0,
+                "y": 80.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/hunt_hfsm#1/state:da3da81a",
+            "position": {
+                "x": 580.0,
+                "y": 190.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/fsm/__entry",
+            "position": {
+                "x": 44.0,
+                "y": 80.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/fsm/__anystate",
+            "position": {
+                "x": 44.0,
+                "y": 220.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/fsm/state:4b642d2e",
+            "position": {
+                "x": 280.0,
+                "y": 80.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/fsm/state:da3da81a",
+            "position": {
+                "x": 580.0,
+                "y": 190.0
+            },
+            "note": "",
+            "collapsed": false
+        }
+    ],
+    "cameras": [
+        {
+            "scopeKey": "root",
+            "pan": {
+                "x": 212.0,
+                "y": 217.0
+            },
+            "zoom": 1.0799999237060547
+        },
+        {
+            "scopeKey": "root/hunt_hfsm#1",
+            "pan": {
+                "x": 87.0,
+                "y": 204.0
+            },
+            "zoom": 1.0
+        },
+        {
+            "scopeKey": "root/fsm",
+            "pan": {
+                "x": 40.0,
+                "y": 40.0
+            },
+            "zoom": 1.0
+        }
+    ],
+    "groups": []
+}

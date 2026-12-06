@@ -1,0 +1,17 @@
+{
+  "name": "Alive.Async.UniTask",
+  "rootNamespace": "Alive.Async.UniTask",
+  "references": [
+    "Alive.Core",
+    "UniTask"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

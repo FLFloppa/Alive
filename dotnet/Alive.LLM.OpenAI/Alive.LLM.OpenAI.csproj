@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Alive.LLM.OpenAI</AssemblyName>
+    <RootNamespace>Alive.LLM.OpenAI</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Alive.Core\Alive.Core.csproj" />
+    <ProjectReference Include="..\Alive.LLM\Alive.LLM.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\packages\com.alive.llm.openai\Runtime\**\*.cs" LinkBase="Runtime" />
+  </ItemGroup>
+</Project>

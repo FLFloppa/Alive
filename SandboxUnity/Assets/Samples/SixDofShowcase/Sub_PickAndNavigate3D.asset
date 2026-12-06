@@ -1,0 +1,68 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfcfd717f85f5b4c94f069119978349, type: 3}
+  m_Name: Sub_PickAndNavigate3D
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveBlueprintAsset
+  rootNode:
+    rid: 2935744566736979351
+  references:
+    version: 2
+    RefIds:
+    - rid: 2935744566736979351
+      type: {class: SequenceNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: pick_and_go_seq
+        isMuted: 0
+        failurePolicy: 0
+        children:
+        - rid: 2935744566736979352
+        - rid: 2935744566736979353
+        - rid: 2935744566736979354
+    - rid: 2935744566736979352
+      type: {class: SampleNavDomainPointNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: sample_3d_target
+        isMuted: 0
+        optionalAnchorFact:
+          library: {fileID: 0}
+          keyId: 
+          cachedDisplayName: 
+        outputPointFact:
+          library: {fileID: 11400000, guid: 5c0190f4f133d774d8b17d089fe64c3a, type: 2}
+          keyId: sixdof.goal_pos
+          cachedDisplayName: SixDofShowcase/Showcase Goal Position
+        minRadius: 4.5
+        maxRadius: 11.5
+        verticalSpan: 6
+        sample2DXY: 0
+        maxAttempts: 6
+    - rid: 2935744566736979353
+      type: {class: NavigateToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: navigate_3d_route
+        isMuted: 0
+        destinationFact:
+          library: {fileID: 11400000, guid: 5c0190f4f133d774d8b17d089fe64c3a, type: 2}
+          keyId: sixdof.goal_pos
+          cachedDisplayName: SixDofShowcase/Showcase Goal Position
+        speedOverride: 0
+        arrivalRadius: 0.7
+        sampleRadius: 2.6
+        intentPriority: 35
+        maxExpansionsPerTick: 256
+        completeOnArrival: 1
+    - rid: 2935744566736979354
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: brief_pause
+        isMuted: 0
+        durationSeconds: 1

@@ -1,0 +1,28 @@
+{
+  "name": "com.alive.coordination",
+  "version": "0.1.0",
+  "displayName": "Alive Coordination",
+  "description": "Squad coordination, tactical token pools with safe lease release, and role assignment.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "coordination",
+    "squad",
+    "director",
+    "tokens",
+    "roles"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

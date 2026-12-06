@@ -1,0 +1,64 @@
+# ============================================================
+# Alive Repository .gitignore (Unity Sandbox + Pure .NET + UPM)
+# ============================================================
+
+# Unity Sandbox generated folders
+SandboxUnity/[Ll]ibrary/
+SandboxUnity/[Tt]emp/
+SandboxUnity/[Oo]bj/
+SandboxUnity/[Bb]uild/
+SandboxUnity/[Bb]uilds/
+SandboxUnity/[Ll]ogs/
+SandboxUnity/[Uu]ser[Ss]ettings/
+SandboxUnity/[Mm]emory[Cc]aptures/
+SandboxUnity/[Rr]ecordings/
+SandboxUnity/Assets/AssetStoreTools*
+SandboxUnity/Assets/AddressableAssetsData/*/*.bin*
+SandboxUnity/Assets/StreamingAssets/aa.meta
+SandboxUnity/Assets/StreamingAssets/aa/*
+
+# Unity-generated IDE files inside SandboxUnity
+SandboxUnity/*.csproj
+SandboxUnity/*.unityproj
+SandboxUnity/*.sln
+SandboxUnity/*.suo
+SandboxUnity/*.tmp
+SandboxUnity/*.user
+SandboxUnity/*.userprefs
+SandboxUnity/*.pidb
+SandboxUnity/*.booproj
+SandboxUnity/*.svd
+SandboxUnity/*.pdb
+SandboxUnity/*.mdb
+SandboxUnity/*.opendb
+SandboxUnity/*.VC.db
+SandboxUnity/*.pidb.meta
+SandboxUnity/*.pdb.meta
+SandboxUnity/*.mdb.meta
+SandboxUnity/sysinfo.txt
+SandboxUnity/*.apk
+SandboxUnity/*.aab
+SandboxUnity/*.unitypackage
+SandboxUnity/*.app
+SandboxUnity/crashlytics-build.properties
+
+# NuGetForUnity downloaded packages (restored from Assets/packages.config)
+SandboxUnity/Assets/Packages/
+SandboxUnity/Assets/Packages.meta
+
+# Pure .NET build outputs
+dotnet/**/bin/
+dotnet/**/obj/
+TestResults/
+*.trx
+*.coverage
+
+# IDE / OS
+.vs/
+.idea/
+.vscode/*.log
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+Desktop.ini

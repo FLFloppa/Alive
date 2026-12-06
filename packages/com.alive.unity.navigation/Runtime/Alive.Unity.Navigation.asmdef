@@ -1,0 +1,21 @@
+{
+  "name": "Alive.Unity.Navigation",
+  "rootNamespace": "Alive.Unity.Navigation",
+  "references": [
+    "Alive.Core",
+    "Alive.Intents",
+    "Alive.Navigation",
+    "Alive.SpatialQuery",
+    "Alive.Unity",
+    "Unity.AI.Navigation"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

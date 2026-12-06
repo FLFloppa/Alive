@@ -1,0 +1,16 @@
+{
+  "name": "Alive.Serialization.MemoryPack",
+  "rootNamespace": "Alive.Serialization.MemoryPack",
+  "references": [
+    "Alive.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

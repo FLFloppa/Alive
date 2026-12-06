@@ -1,0 +1,138 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfcfd717f85f5b4c94f069119978349, type: 3}
+  m_Name: BenchmarkAgentBlueprint
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveBlueprintAsset
+  rootNode:
+    rid: 2935744562052202789
+  references:
+    version: 2
+    RefIds:
+    - rid: 2935744562052202789
+      type: {class: UtilitySelectorNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: bench_utility
+        minThreshold: 0.001
+        options:
+        - optionId: Orbit
+          considerations:
+          - rid: 2935744562052202790
+          weight: 1
+          inertiaBonus: 0.08
+          cooldownSeconds: 0
+          activity:
+            rid: 2935744562052202791
+        - optionId: Sleep
+          considerations:
+          - rid: 2935744562052202792
+          weight: 1
+          inertiaBonus: 0.12
+          cooldownSeconds: 0
+          activity:
+            rid: 2935744562052202793
+    - rid: 2935744562052202790
+      type: {class: ConstantConsiderationModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        score: 0.45
+    - rid: 2935744562052202791
+      type: {class: ParallelNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: work_orbit
+        completionPolicy: 0
+        children:
+        - rid: 2935744562052202794
+        - rid: 2935744562052202795
+    - rid: 2935744562052202792
+      type: {class: FloatFactCurveConsiderationModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        fact:
+          library: {fileID: 11400000, guid: 02ddde40b6252f644a3addb08b55108f, type: 2}
+          keyId: benchmark.energy_07186f
+          cachedDisplayName: Benchmark/Energy
+        minInput: 0
+        maxInput: 1
+        responseCurve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 1
+            inSlope: 0
+            outSlope: -1
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0
+            inSlope: -1
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        missingValue: 0
+    - rid: 2935744562052202793
+      type: {class: SequenceNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: rest_seq
+        failurePolicy: 0
+        children:
+        - rid: 2935744562052202796
+        - rid: 2935744562052202797
+    - rid: 2935744562052202794
+      type: {class: SteerRelativeToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: orbit_anchor
+        targetFact:
+          library: {fileID: 11400000, guid: 02ddde40b6252f644a3addb08b55108f, type: 2}
+          keyId: benchmark.orbit_anchor_5785ff
+          cachedDisplayName: Benchmark/Orbit Anchor
+        mode: 2
+        desiredOrbitRadius: 3.5
+        speed: 3.2
+        intentPriority: 10
+    - rid: 2935744562052202795
+      type: {class: SetFloatFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: energy_drain
+        targetFact:
+          library: {fileID: 11400000, guid: 02ddde40b6252f644a3addb08b55108f, type: 2}
+          keyId: benchmark.energy_07186f
+          cachedDisplayName: Benchmark/Energy
+        value: -0.05
+        addAsDelta: 0
+        continuousPerSecond: 1
+        clamp01: 1
+        writeScope: 1
+    - rid: 2935744562052202796
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: sleep_recharge
+        durationSeconds: 1
+    - rid: 2935744562052202797
+      type: {class: SetFloatFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: refill_energy
+        targetFact:
+          library: {fileID: 11400000, guid: 02ddde40b6252f644a3addb08b55108f, type: 2}
+          keyId: benchmark.energy_07186f
+          cachedDisplayName: Benchmark/Energy
+        value: 1
+        addAsDelta: 0
+        continuousPerSecond: 0
+        clamp01: 1
+        writeScope: 1

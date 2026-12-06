@@ -1,0 +1,25 @@
+{
+  "name": "com.alive.behaviortree",
+  "version": "0.1.0",
+  "displayName": "Alive Behavior Tree",
+  "description": "Reactive behavior trees with observer aborts built on Alive activities.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "behaviortree",
+    "bt"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

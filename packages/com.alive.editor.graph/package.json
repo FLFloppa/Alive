@@ -1,0 +1,29 @@
+{
+  "name": "com.alive.editor.graph",
+  "version": "0.1.0",
+  "displayName": "Alive Graph Studio",
+  "description": "UI Toolkit node-graph editor for authoring, validating, and live-debugging Alive AI Blueprints in Unity.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "editor",
+    "graph",
+    "node",
+    "uitoolkit",
+    "visual"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0",
+    "com.alive.unity": "0.1.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

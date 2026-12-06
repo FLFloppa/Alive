@@ -1,0 +1,19 @@
+{
+  "name": "Alive.DI.VContainer",
+  "rootNamespace": "Alive.DI.VContainer",
+  "references": [
+    "Alive.Core",
+    "Alive.Scheduling",
+    "Alive.Unity",
+    "VContainer"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

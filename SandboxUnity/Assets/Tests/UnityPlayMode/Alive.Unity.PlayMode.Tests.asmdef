@@ -1,0 +1,29 @@
+{
+  "name": "Alive.Unity.PlayMode.Tests",
+  "rootNamespace": "Alive.Unity.Tests.PlayMode",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "Alive.Core",
+    "Alive.Composition",
+    "Alive.Intents",
+    "Alive.Navigation",
+    "Alive.Scheduling",
+    "Alive.Unity",
+    "Alive.Unity.Navigation",
+    "Alive.Unity.Authoring"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

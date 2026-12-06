@@ -1,0 +1,35 @@
+{
+  "name": "Alive.Unity.Authoring.Editor",
+  "rootNamespace": "Alive.Unity.Authoring.Editor",
+  "references": [
+    "Alive.Core",
+    "Alive.FSM",
+    "Alive.BehaviorTree",
+    "Alive.Utility",
+    "Alive.Intents",
+    "Alive.Perception",
+    "Alive.Coordination",
+    "Alive.SmartObjects",
+    "Alive.SpatialQuery",
+    "Alive.GOAP",
+    "Alive.Navigation",
+    "Alive.LLM",
+    "Alive.Serialization.Json",
+    "Alive.Unity",
+    "Alive.Unity.Navigation",
+    "Alive.Unity.Editor",
+    "Alive.Editor.Graph",
+    "Alive.Unity.Authoring"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

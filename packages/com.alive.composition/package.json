@@ -1,0 +1,27 @@
+{
+  "name": "com.alive.composition",
+  "version": "0.1.0",
+  "displayName": "Alive Composition",
+  "description": "Core control-flow activities for Alive: Sequence, Parallel, LayeredStack, Repeat, Guard, and Delay.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "composition",
+    "sequence",
+    "parallel",
+    "subsumption"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

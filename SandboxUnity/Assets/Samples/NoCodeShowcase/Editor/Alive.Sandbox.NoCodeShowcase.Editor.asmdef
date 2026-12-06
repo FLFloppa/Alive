@@ -1,0 +1,33 @@
+{
+  "name": "Alive.Sandbox.NoCodeShowcase.Editor",
+  "rootNamespace": "Alive.Sandbox.NoCodeShowcase.Editor",
+  "references": [
+    "Alive.Core",
+    "Alive.FSM",
+    "Alive.BehaviorTree",
+    "Alive.Utility",
+    "Alive.SmartObjects",
+    "Alive.Coordination",
+    "Alive.SpatialQuery",
+    "Alive.GOAP",
+    "Alive.Intents",
+    "Alive.Unity",
+    "Alive.Unity.Navigation",
+    "Alive.Unity.Editor",
+    "Alive.Editor.Graph",
+    "Alive.Unity.Authoring",
+    "Alive.Unity.Authoring.Editor",
+    "Unity.AI.Navigation"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

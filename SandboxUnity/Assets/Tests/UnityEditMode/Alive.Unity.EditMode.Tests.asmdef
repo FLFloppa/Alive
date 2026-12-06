@@ -1,0 +1,32 @@
+{
+  "name": "Alive.Unity.EditMode.Tests",
+  "rootNamespace": "Alive.Unity.Tests.EditMode",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "Alive.Core",
+    "Alive.Composition",
+    "Alive.Intents",
+    "Alive.Navigation",
+    "Alive.Unity",
+    "Alive.Unity.Navigation",
+    "Alive.Unity.Authoring",
+    "Alive.Unity.Editor",
+    "Alive.Editor.Graph"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": true,
+  "precompiledReferences": [
+    "nunit.framework.dll"
+  ],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

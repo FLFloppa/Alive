@@ -1,0 +1,3 @@
+<linker>
+  <assembly fullname="Alive.Unity.Authoring" preserve="all"/>
+</linker>

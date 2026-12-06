@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <!-- Match Unity C# compiler defaults so pure .NET builds catch Unity issues immediately -->
+    <LangVersion>9.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Deterministic>true</Deterministic>
+    <Features>strict</Features>
+  </PropertyGroup>
+</Project>

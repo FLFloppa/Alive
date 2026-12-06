@@ -1,0 +1,16 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>netstandard2.1;net8.0</TargetFrameworks>
+    <LangVersion Condition="'$(TargetFramework)' == 'net8.0'">11.0</LangVersion>
+    <AssemblyName>Alive.Serialization.MemoryPack</AssemblyName>
+    <RootNamespace>Alive.Serialization.MemoryPack</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="MemoryPack" Version="1.22.0" />
+    <ProjectReference Include="..\Alive.Core\Alive.Core.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\packages\com.alive.serialization.memorypack\Runtime\**\*.cs" LinkBase="Runtime" />
+  </ItemGroup>
+</Project>

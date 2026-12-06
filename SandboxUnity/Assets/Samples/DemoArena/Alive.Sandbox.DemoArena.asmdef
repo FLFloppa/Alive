@@ -1,0 +1,31 @@
+{
+  "name": "Alive.Sandbox.DemoArena",
+  "rootNamespace": "Alive.Sandbox.DemoArena",
+  "references": [
+    "Alive.Core",
+    "Alive.Composition",
+    "Alive.FSM",
+    "Alive.BehaviorTree",
+    "Alive.Utility",
+    "Alive.Intents",
+    "Alive.Scheduling",
+    "Alive.Perception",
+    "Alive.Coordination",
+    "Alive.SmartObjects",
+    "Alive.SpatialQuery",
+    "Alive.GOAP",
+    "Alive.Unity",
+    "Alive.Unity.Navigation",
+    "Unity.AI.Navigation",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

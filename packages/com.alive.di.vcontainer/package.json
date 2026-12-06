@@ -1,0 +1,28 @@
+{
+  "name": "com.alive.di.vcontainer",
+  "version": "0.1.0",
+  "displayName": "Alive DI (VContainer)",
+  "description": "VContainer integration for registering Alive modules, catalogs, schedulers, and agent capabilities.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "di",
+    "vcontainer"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0",
+    "com.alive.scheduling": "0.1.0",
+    "com.alive.unity": "0.1.0",
+    "jp.hadashikick.vcontainer": "1.19.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

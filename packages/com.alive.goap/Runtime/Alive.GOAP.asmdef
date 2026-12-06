@@ -1,0 +1,16 @@
+{
+  "name": "Alive.GOAP",
+  "rootNamespace": "Alive.GOAP",
+  "references": [
+    "Alive.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

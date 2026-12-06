@@ -1,0 +1,16 @@
+{
+  "name": "Alive.Scheduling",
+  "rootNamespace": "Alive.Scheduling",
+  "references": [
+    "Alive.Core"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": true
+}

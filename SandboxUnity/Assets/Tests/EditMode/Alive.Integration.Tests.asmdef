@@ -1,0 +1,38 @@
+{
+  "name": "Alive.Integration.Tests",
+  "rootNamespace": "Alive.Integration.Tests",
+  "references": [
+    "UnityEngine.TestRunner",
+    "UnityEditor.TestRunner",
+    "Alive.Core",
+    "Alive.Composition",
+    "Alive.FSM",
+    "Alive.BehaviorTree",
+    "Alive.Utility",
+    "Alive.Intents",
+    "Alive.LLM",
+    "Alive.Serialization.Json",
+    "Alive.Serialization.MemoryPack",
+    "Alive.Scheduling",
+    "Alive.Perception",
+    "Alive.Coordination",
+    "Alive.SmartObjects",
+    "Alive.SpatialQuery",
+    "Alive.GOAP",
+    "Alive.LLM.OpenAI",
+    "Alive.Navigation"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [
+    "UNITY_INCLUDE_TESTS"
+  ],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

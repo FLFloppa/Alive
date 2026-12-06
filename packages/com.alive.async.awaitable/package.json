@@ -1,0 +1,26 @@
+{
+  "name": "com.alive.async.awaitable",
+  "version": "0.1.0",
+  "displayName": "Alive Async (Unity Awaitable)",
+  "description": "Unity 6 Awaitable bridge for writing async Alive activities without extra dependencies.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "awaitable",
+    "async",
+    "unity6"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

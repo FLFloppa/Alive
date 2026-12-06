@@ -1,0 +1,32 @@
+{
+  "name": "Alive.Unity.Authoring",
+  "rootNamespace": "Alive.Unity.Authoring",
+  "references": [
+    "Alive.Core",
+    "Alive.Composition",
+    "Alive.FSM",
+    "Alive.BehaviorTree",
+    "Alive.Utility",
+    "Alive.Intents",
+    "Alive.Perception",
+    "Alive.Coordination",
+    "Alive.SmartObjects",
+    "Alive.SpatialQuery",
+    "Alive.GOAP",
+    "Alive.Navigation",
+    "Alive.LLM",
+    "Alive.LLM.OpenAI",
+    "Alive.Serialization.Json",
+    "Alive.Unity",
+    "Alive.Unity.Navigation"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

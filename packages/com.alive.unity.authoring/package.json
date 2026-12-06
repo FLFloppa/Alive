@@ -1,0 +1,42 @@
+{
+  "name": "com.alive.unity.authoring",
+  "version": "0.1.0",
+  "displayName": "Alive Unity Authoring",
+  "description": "Built-in authoring nodes (FSM, Behavior Tree, Utility AI, GOAP, Perception, Smart Objects, Navigation), graph views, and trace formatters.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "unity",
+    "authoring",
+    "fsm",
+    "bt",
+    "utility",
+    "formatters"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.1.0",
+    "com.alive.composition": "0.1.0",
+    "com.alive.fsm": "0.1.0",
+    "com.alive.behaviortree": "0.1.0",
+    "com.alive.utility": "0.1.0",
+    "com.alive.intents": "0.1.0",
+    "com.alive.coordination": "0.1.0",
+    "com.alive.smartobjects": "0.1.0",
+    "com.alive.perception": "0.1.0",
+    "com.alive.spatialquery": "0.1.0",
+    "com.alive.goap": "0.1.0",
+    "com.alive.unity": "0.1.0",
+    "com.alive.unity.navigation": "0.1.0",
+    "com.alive.editor.graph": "0.1.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}

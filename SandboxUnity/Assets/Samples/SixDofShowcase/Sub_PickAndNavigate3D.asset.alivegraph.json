@@ -1,0 +1,59 @@
+{
+    "version": 2,
+    "pan": {
+        "x": 142.0,
+        "y": 184.0
+    },
+    "zoom": 1.0,
+    "snapToGrid": true,
+    "showMinimap": true,
+    "nodes": [
+        {
+            "nodeKey": "root/sample_3d_target#0",
+            "position": {
+                "x": 444.0,
+                "y": 48.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/navigate_3d_route#1",
+            "position": {
+                "x": 444.0,
+                "y": 146.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/brief_pause#2",
+            "position": {
+                "x": 444.0,
+                "y": 244.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root",
+            "position": {
+                "x": 48.0,
+                "y": 146.0
+            },
+            "note": "",
+            "collapsed": false
+        }
+    ],
+    "cameras": [
+        {
+            "scopeKey": "root",
+            "pan": {
+                "x": 142.0,
+                "y": 184.0
+            },
+            "zoom": 1.0
+        }
+    ],
+    "groups": []
+}

@@ -1,0 +1,41 @@
+{
+    "version": 2,
+    "pan": {
+        "x": 111.0599365234375,
+        "y": 281.70654296875
+    },
+    "zoom": 1.0544930696487427,
+    "snapToGrid": true,
+    "showMinimap": true,
+    "nodes": [
+        {
+            "nodeKey": "root/spider_sub_nav#0",
+            "position": {
+                "x": 444.0,
+                "y": 48.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root",
+            "position": {
+                "x": 48.0,
+                "y": 48.0
+            },
+            "note": "",
+            "collapsed": false
+        }
+    ],
+    "cameras": [
+        {
+            "scopeKey": "root",
+            "pan": {
+                "x": 111.0599365234375,
+                "y": 281.70654296875
+            },
+            "zoom": 1.0544930696487427
+        }
+    ],
+    "groups": []
+}

@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 320ce101f5813d342aaf1f92d2fb4fd5, type: 3}
+  m_Name: SixDofShowcaseKeyLibrary
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveKeyLibraryAsset
+  domainName: SixDofShowcase
+  entries:
+  - stableId: sixdof.goal_pos
+    displayName: Showcase Goal Position
+    group: Navigation
+    description: 
+    keyTypeId: fact:unity.vector3
+    persistence: 0
+  - stableId: sixdof.spider_leap_range
+    displayName: Spider Leap Range
+    group: Abilities
+    description: 
+    keyTypeId: fact:float
+    persistence: 0
+  - stableId: sixdof.is_stunned
+    displayName: Spider Is Stunned
+    group: State
+    description: 
+    keyTypeId: fact:bool
+    persistence: 0
+  - stableId: sixdof.ability.spider_leap
+    displayName: Spider 3D Leap
+    group: Abilities
+    description: 
+    keyTypeId: navigation:ability
+    persistence: 0
+  - stableId: sixdof.ability.ledge_climb
+    displayName: Ledge Climb
+    group: Abilities
+    description: 
+    keyTypeId: navigation:ability
+    persistence: 0
+  - stableId: sixdof.ability.parkour_jump
+    displayName: Parkour Jump
+    group: Abilities
+    description: 
+    keyTypeId: navigation:ability
+    persistence: 0
+  - stableId: sixdof.ability.fly
+    displayName: 3D SVO Flight
+    group: Abilities
+    description: 
+    keyTypeId: navigation:ability
+    persistence: 0

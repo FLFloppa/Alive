@@ -1,0 +1,20 @@
+{
+  "name": "Alive.Editor.Graph",
+  "rootNamespace": "Alive.Editor.Graph",
+  "references": [
+    "Alive.Core",
+    "Alive.Unity",
+    "Alive.Unity.Editor"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

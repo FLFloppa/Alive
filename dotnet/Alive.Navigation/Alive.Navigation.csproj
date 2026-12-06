@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>Alive.Navigation</AssemblyName>
+    <RootNamespace>Alive.Navigation</RootNamespace>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Alive.Core\Alive.Core.csproj" />
+    <ProjectReference Include="..\Alive.Intents\Alive.Intents.csproj" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="..\..\packages\com.alive.navigation\Runtime\**\*.cs" LinkBase="Runtime" />
+  </ItemGroup>
+</Project>

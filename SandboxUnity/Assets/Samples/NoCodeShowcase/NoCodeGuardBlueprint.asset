@@ -1,0 +1,468 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfcfd717f85f5b4c94f069119978349, type: 3}
+  m_Name: NoCodeGuardBlueprint
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveBlueprintAsset
+  rootNode:
+    rid: 2935744566736979199
+  references:
+    version: 2
+    RefIds:
+    - rid: -2
+      type: {class: , ns: , asm: }
+    - rid: 2935744566736979199
+      type: {class: ParallelNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: nocode_guard_root
+        completionPolicy: 0
+        children:
+        - rid: 2935744566736979200
+        - rid: 2935744566736979201
+        - rid: 2935744566736979202
+    - rid: 2935744566736979200
+      type: {class: VisionSensorNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: vision_3d_sensor
+        viewRadius: 15
+        fovDegrees: 160
+        targetMask:
+          serializedVersion: 2
+          m_Bits: 16
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 1
+        physicsProvider:
+          rid: 2935744566736979203
+        memoryRetentionSeconds: 0
+        hasTargetFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.has_target_8ed957
+          cachedDisplayName: Showcase/Has Target
+        targetPositionFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.target_position_c2c989
+          cachedDisplayName: Showcase/Target Position
+        targetDistanceFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.target_distance_0dcadc
+          cachedDisplayName: Showcase/Target Distance
+        optionalThreatFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.threat_level_b6709c
+          cachedDisplayName: Showcase/Threat Level
+    - rid: 2935744566736979201
+      type: {class: SetFloatFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: fatigue_tick
+        targetFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.fatigue_21f1cd
+          cachedDisplayName: Showcase/Fatigue
+        value: 0.035
+        addAsDelta: 0
+        continuousPerSecond: 1
+        clamp01: 1
+        writeScope: 1
+    - rid: 2935744566736979202
+      type: {class: UtilitySelectorNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: guard_brain_utility
+        minThreshold: 0.001
+        options:
+        - optionId: Patrol Area
+          considerations:
+          - rid: 2935744566736979204
+          weight: 1
+          inertiaBonus: 0.05
+          cooldownSeconds: 0
+          activity:
+            rid: 2935744566736979205
+        - optionId: Rest at Campfire
+          considerations:
+          - rid: 2935744566736979206
+          weight: 1
+          inertiaBonus: 0.16
+          cooldownSeconds: 2
+          activity:
+            rid: 2935744566736979207
+        - optionId: Engage Threat
+          considerations:
+          - rid: 2935744566736979208
+          weight: 1.15
+          inertiaBonus: 0.14
+          cooldownSeconds: 0
+          activity:
+            rid: 2935744566736979209
+    - rid: 2935744566736979203
+      type: {class: Physics3DSpatialProvider, ns: Alive.Unity.Navigation, asm: Alive.Unity.Navigation}
+      data:
+        eyeHeight: 0.9
+    - rid: 2935744566736979204
+      type: {class: ConstantConsiderationModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        score: 0.34
+    - rid: 2935744566736979205
+      type: {class: PatrolAroundHomeNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: patrol_home
+        patrolRadius: 7.5
+        speed: 3.2
+        waitAtPointSeconds: 1
+        intentPriority: 10
+    - rid: 2935744566736979206
+      type: {class: FloatFactCurveConsiderationModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        fact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.fatigue_21f1cd
+          cachedDisplayName: Showcase/Fatigue
+        minInput: 0
+        maxInput: 1
+        responseCurve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 0.5
+            value: 0.12
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 0.75
+            value: 0.72
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 0.92
+            inSlope: 0
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        missingValue: 0
+    - rid: 2935744566736979207
+      type: {class: UseSmartObjectNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: use_campfire_slot
+        smartTag:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.campfire_rest_2ec37e
+          cachedDisplayName: Showcase/Campfire Rest
+        autoApproachViaNavMesh: 1
+        approachSpeed: 4
+        arrivalDistance: 1.6
+        approachActivity:
+          rid: -2
+    - rid: 2935744566736979208
+      type: {class: FloatFactCurveConsiderationModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        fact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.threat_level_b6709c
+          cachedDisplayName: Showcase/Threat Level
+        minInput: 0
+        maxInput: 1
+        responseCurve:
+          serializedVersion: 2
+          m_Curve:
+          - serializedVersion: 3
+            time: 0
+            value: 0
+            inSlope: 0
+            outSlope: 1
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          - serializedVersion: 3
+            time: 1
+            value: 1
+            inSlope: 1
+            outSlope: 0
+            tangentMode: 0
+            weightedMode: 0
+            inWeight: 0
+            outWeight: 0
+          m_PreInfinity: 2
+          m_PostInfinity: 2
+          m_RotationOrder: 4
+        missingValue: 0
+    - rid: 2935744566736979209
+      type: {class: FsmNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: engage_hfsm
+        initialStateGuid: sc_inv01
+        states:
+        - stateGuid: sc_inv01
+          displayName: Investigate
+          isTerminal: 0
+          activity:
+            rid: 2935744566736979210
+        - stateGuid: sc_cmb02
+          displayName: Combat
+          isTerminal: 0
+          activity:
+            rid: 2935744566736979211
+        - stateGuid: sc_ret03
+          displayName: Retreat
+          isTerminal: 0
+          activity:
+            rid: 2935744566736979212
+        transitions:
+        - fromStateGuid: sc_inv01
+          toStateGuid: sc_cmb02
+          trigger:
+            rid: 2935744566736979213
+          interruptMode: 0
+        - fromStateGuid: sc_cmb02
+          toStateGuid: sc_inv01
+          trigger:
+            rid: 2935744566736979214
+          interruptMode: 0
+        - fromStateGuid: 
+          toStateGuid: sc_ret03
+          trigger:
+            rid: 2935744566736979215
+          interruptMode: 1
+        - fromStateGuid: sc_ret03
+          toStateGuid: sc_inv01
+          trigger:
+            rid: 2935744566736979216
+          interruptMode: 0
+        - fromStateGuid: sc_inv01
+          toStateGuid: sc_cmb02
+          trigger:
+            rid: 2935744566736979217
+          interruptMode: 1
+    - rid: 2935744566736979210
+      type: {class: SequenceNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: investigate_seq
+        failurePolicy: 0
+        children:
+        - rid: 2935744566736979218
+        - rid: 2935744566736979219
+    - rid: 2935744566736979211
+      type: {class: BtSelectorNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: combat_bt
+        reactiveReevaluate: 1
+        children:
+        - rid: 2935744566736979220
+        - rid: 2935744566736979221
+    - rid: 2935744566736979212
+      type: {class: FleeFromFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: retreat_flee
+        threatPositionFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.target_position_c2c989
+          cachedDisplayName: Showcase/Target Position
+        fleeDistance: 10
+        speed: 5.8
+        intentPriority: 55
+    - rid: 2935744566736979213
+      type: {class: BoolFactTriggerModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        fact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.has_target_8ed957
+          cachedDisplayName: Showcase/Has Target
+        expectedValue: 1
+    - rid: 2935744566736979214
+      type: {class: BoolFactTriggerModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        fact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.has_target_8ed957
+          cachedDisplayName: Showcase/Has Target
+        expectedValue: 0
+    - rid: 2935744566736979215
+      type: {class: FloatFactTriggerModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        fact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.health_501ec6
+          cachedDisplayName: Showcase/Health
+        comparison: 0
+        threshold: 0.3
+    - rid: 2935744566736979216
+      type: {class: FloatFactTriggerModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        fact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.health_501ec6
+          cachedDisplayName: Showcase/Health
+        comparison: 3
+        threshold: 0.55
+    - rid: 2935744566736979217
+      type: {class: IntSignalTriggerModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        signal:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.alert_pulse_ae1edf
+          cachedDisplayName: Showcase/Alert Pulse
+    - rid: 2935744566736979218
+      type: {class: MoveToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: move_to_last_seen
+        destinationFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.target_position_c2c989
+          cachedDisplayName: Showcase/Target Position
+        speed: 4
+        stoppingDistance: 1.2
+        intentPriority: 28
+        completeOnArrival: 1
+    - rid: 2935744566736979219
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: scan_area
+        durationSeconds: 1
+    - rid: 2935744566736979220
+      type: {class: AcquireTokenNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: claim_flank_token
+        token:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.flank_token_f5429c
+          cachedDisplayName: Showcase/Flank Token
+        maxHoldSeconds: 0
+        child:
+          rid: 2935744566736979222
+    - rid: 2935744566736979221
+      type: {class: ParallelNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: press_target_fallback
+        completionPolicy: 0
+        children:
+        - rid: 2935744566736979223
+        - rid: 2935744566736979224
+    - rid: 2935744566736979222
+      type: {class: ParallelNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: flank_and_aim
+        completionPolicy: 0
+        children:
+        - rid: 2935744566736979225
+        - rid: 2935744566736979226
+    - rid: 2935744566736979223
+      type: {class: MoveToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: direct_chase
+        destinationFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.target_position_c2c989
+          cachedDisplayName: Showcase/Target Position
+        speed: 4.8
+        stoppingDistance: 2.4
+        intentPriority: 32
+        completeOnArrival: 0
+    - rid: 2935744566736979224
+      type: {class: LookAtFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: track_target
+        targetPositionFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.target_position_c2c989
+          cachedDisplayName: Showcase/Target Position
+        turnSpeedDegrees: 360
+        weight: 1.5
+        intentPriority: 25
+    - rid: 2935744566736979225
+      type: {class: SequenceNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: flank_maneuver_seq
+        failurePolicy: 0
+        children:
+        - rid: 2935744566736979227
+        - rid: 2935744566736979228
+        - rid: 2935744566736979229
+    - rid: 2935744566736979226
+      type: {class: LookAtFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: aim_at_target
+        targetPositionFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.target_position_c2c989
+          cachedDisplayName: Showcase/Target Position
+        turnSpeedDegrees: 420
+        weight: 1.5
+        intentPriority: 35
+    - rid: 2935744566736979227
+      type: {class: SpatialQueryNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: eqs_find_flank
+        referenceTargetFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.target_position_c2c989
+          cachedDisplayName: Showcase/Target Position
+        outputSpotFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.tactical_spot_fe0b5f
+          cachedDisplayName: Showcase/Tactical Spot
+        physicsProvider:
+          rid: 2935744566736979230
+        anchorAroundTarget: 1
+        innerRadius: 3.5
+        outerRadius: 7.5
+        rings: 2
+        pointsPerRing: 10
+        requireBlockedLosForCover: 0
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 1
+        preferFartherFromTarget: 0
+        maxEvaluationsPerTick: 8
+        topKRandomPool: 3
+    - rid: 2935744566736979228
+      type: {class: MoveToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: move_to_flank_spot
+        destinationFact:
+          library: {fileID: 11400000, guid: 4f34450e260080441a7e43ca07410003, type: 2}
+          keyId: showcase.tactical_spot_fe0b5f
+          cachedDisplayName: Showcase/Tactical Spot
+        speed: 5.2
+        stoppingDistance: 0.9
+        intentPriority: 40
+        completeOnArrival: 1
+    - rid: 2935744566736979229
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: hold_flank_fire
+        durationSeconds: 1
+    - rid: 2935744566736979230
+      type: {class: Physics3DSpatialProvider, ns: Alive.Unity.Navigation, asm: Alive.Unity.Navigation}
+      data:
+        eyeHeight: 0.9

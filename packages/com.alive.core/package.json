@@ -1,0 +1,26 @@
+{
+  "name": "com.alive.core",
+  "version": "0.1.0",
+  "displayName": "Alive Core",
+  "description": "Pure C# runtime for the Alive modular AI framework: composable activities, typed knowledge scopes, signals, and deterministic time.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "modular",
+    "behavior",
+    "fsm",
+    "behaviortree",
+    "utility"
+  ],
+  "dependencies": {},
+  "license": "MIT",
+  "author": {
+    "name": "Alive Contributors"
+  },
+  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Max19970/Alive.git"
+  }
+}
