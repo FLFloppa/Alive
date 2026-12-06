@@ -17,11 +17,12 @@
   },
   "license": "MIT",
   "author": {
-    "name": "Alive Contributors"
+    "name": "FLFloppa",
+    "url": "https://github.com/FLFloppa"
   },
-  "documentationUrl": "https://github.com/Max19970/Alive#documentation",
+  "documentationUrl": "https://github.com/FLFloppa/Alive#documentation",
   "repository": {
     "type": "git",
-    "url": "https://github.com/Max19970/Alive.git"
+    "url": "https://github.com/FLFloppa/Alive.git"
   }
 }
