@@ -142,6 +142,22 @@ namespace Alive.Core
             _pendingRestoredValues?.Clear();
         }
 
+        /// <summary>
+        /// Creates an isolated, standalone snapshot copy of this scope (optionally flattening ancestor facts)
+        /// with zero wake listeners and zero side effects on the live agent.
+        /// </summary>
+        public KnowledgeScope CreateDetachedSnapshotCopy(bool includeAncestors = true)
+        {
+            var copy = new KnowledgeScope(ScopeName + ".whatif");
+            var slots = EnumerateSlots(includeAncestors);
+            foreach (var slot in slots)
+            {
+                slot.CopyTo(copy);
+            }
+
+            return copy;
+        }
+
         internal bool TryFindLocalSlotView(string keyId, out IFactSlotView slot)
         {
             return _slots.TryGetValue(keyId, out slot!);

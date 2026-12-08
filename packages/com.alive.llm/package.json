@@ -1,6 +1,6 @@
 {
   "name": "com.alive.llm",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive LLM Cognition",
   "description": "Non-blocking LLM reasoning activities with cancellation, staleness checks, and safe main-thread result delivery.",
   "unity": "2022.3",
@@ -13,7 +13,7 @@
     "tools"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {

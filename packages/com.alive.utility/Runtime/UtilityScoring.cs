@@ -110,6 +110,15 @@ namespace Alive.Utility
         float Score(in TickContext tick);
     }
 
+    /// <summary>
+    /// Optional metadata seam for considerations backed by a typed Knowledge Scope fact.
+    /// Allows "Why Not?" explainers and What-If scrubbers to surface the exact fact key.
+    /// </summary>
+    public interface IFactReferencingConsideration
+    {
+        string FactId { get; }
+    }
+
     public sealed class ConstantConsideration : IConsiderationDefinition
     {
         public string Name { get; }
@@ -133,9 +142,10 @@ namespace Alive.Utility
         }
     }
 
-    public sealed class FactConsideration<T> : IConsiderationDefinition
+    public sealed class FactConsideration<T> : IConsiderationDefinition, IFactReferencingConsideration
     {
         public string Name { get; }
+        public string FactId => _key.Id;
         private readonly FactKey<T> _key;
         private readonly Func<T, float> _normalizer;
         private readonly IResponseCurve _curve;
@@ -159,11 +169,12 @@ namespace Alive.Utility
         }
 
         public IConsiderationInstance Bind(IBindContext context)
-            => new Instance(Name, context.Knowledge.BindRead(_key, _lookup), _normalizer, _curve, _missingValue);
+            => new Instance(Name, _key.Id, context.Knowledge.BindRead(_key, _lookup), _normalizer, _curve, _missingValue);
 
-        private sealed class Instance : IConsiderationInstance
+        private sealed class Instance : IConsiderationInstance, IFactReferencingConsideration
         {
             public string Name { get; }
+            public string FactId { get; }
             private readonly FactReader<T> _reader;
             private readonly Func<T, float> _normalizer;
             private readonly IResponseCurve _curve;
@@ -171,12 +182,14 @@ namespace Alive.Utility
 
             public Instance(
                 string name,
+                string factId,
                 FactReader<T> reader,
                 Func<T, float> normalizer,
                 IResponseCurve curve,
                 float missingValue)
             {
                 Name = name;
+                FactId = factId;
                 _reader = reader;
                 _normalizer = normalizer;
                 _curve = curve;

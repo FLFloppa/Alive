@@ -30,6 +30,7 @@
     <ProjectReference Include="..\Alive.GOAP\Alive.GOAP.csproj" />
     <ProjectReference Include="..\Alive.LLM.OpenAI\Alive.LLM.OpenAI.csproj" />
     <ProjectReference Include="..\Alive.Navigation\Alive.Navigation.csproj" />
+    <ProjectReference Include="..\Alive.Simulation\Alive.Simulation.csproj" />
   </ItemGroup>
   <ItemGroup>
     <Compile Include="..\..\SandboxUnity\Assets\Tests\EditMode\**\*.cs" LinkBase="Tests" />

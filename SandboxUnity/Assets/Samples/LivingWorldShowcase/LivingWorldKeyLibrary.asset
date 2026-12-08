@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 320ce101f5813d342aaf1f92d2fb4fd5, type: 3}
+  m_Name: LivingWorldKeyLibrary
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveKeyLibraryAsset
+  domainName: LivingWorld
+  entries:
+  - stableId: lw.threat_level
+    displayName: Threat Level
+    group: Combat
+    description: 
+    keyTypeId: fact:float
+    persistence: 0
+  - stableId: lw.rumor_confidence
+    displayName: Rumor Confidence
+    group: Beliefs
+    description: 
+    keyTypeId: fact:float
+    persistence: 0
+  - stableId: lw.fatigue
+    displayName: Fatigue
+    group: Needs
+    description: 
+    keyTypeId: fact:float
+    persistence: 0
+  - stableId: lw.intruder_pos
+    displayName: Suspected Intruder Pos
+    group: Beliefs
+    description: 
+    keyTypeId: fact:unity.vector3
+    persistence: 0
+  - stableId: lw.has_target
+    displayName: Direct Visual Contact
+    group: Perception
+    description: 
+    keyTypeId: fact:bool
+    persistence: 0

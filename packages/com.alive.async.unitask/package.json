@@ -1,6 +1,6 @@
 {
   "name": "com.alive.async.unitask",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Async (UniTask)",
   "description": "UniTask bridge for zero-allocation async Alive activities and LLM integrations.",
   "unity": "2022.3",
@@ -11,7 +11,7 @@
     "async"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0",
+    "com.alive.core": "0.2.0",
     "com.cysharp.unitask": "2.5.11"
   },
   "license": "MIT",

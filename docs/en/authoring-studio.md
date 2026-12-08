@@ -98,3 +98,7 @@ if (report.HasErrors)
     throw new System.Exception($"Alive validation failed with {report.ErrorCount} error(s).");
 }
 ```
+
+---
+
+**Next:** [Living AI Toolkit (`v0.2.0`)](living-ai-toolkit.md) · [Multi-Domain & 6-DOF Navigation](navigation.md) · [Extending Alive](extending.md)

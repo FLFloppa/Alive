@@ -63,6 +63,37 @@ namespace Alive.Core
             return new NodePath(fullPath, childId);
         }
 
+        public bool IsAncestorOrEqualOf(NodePath descendant)
+        {
+            if (!IsValid || !descendant.IsValid)
+            {
+                return false;
+            }
+
+            if (string.Equals(FullPath, descendant.FullPath, StringComparison.Ordinal))
+            {
+                return true;
+            }
+
+            return descendant.FullPath.Length > FullPath.Length
+                && descendant.FullPath[FullPath.Length] == '/'
+                && descendant.FullPath.StartsWith(FullPath, StringComparison.Ordinal);
+        }
+
+        public static NodePath Parse(string fullPath)
+        {
+            if (string.IsNullOrWhiteSpace(fullPath))
+            {
+                return default;
+            }
+
+            int lastSlash = fullPath.LastIndexOf('/');
+            string local = lastSlash >= 0 && lastSlash + 1 < fullPath.Length
+                ? fullPath.Substring(lastSlash + 1)
+                : fullPath;
+            return new NodePath(fullPath, new NodeId(local));
+        }
+
         public bool Equals(NodePath other) => string.Equals(FullPath, other.FullPath, StringComparison.Ordinal);
         public override bool Equals(object? obj) => obj is NodePath other && Equals(other);
         public override int GetHashCode() => StableHash;

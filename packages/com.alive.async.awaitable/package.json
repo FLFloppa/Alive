@@ -1,6 +1,6 @@
 {
   "name": "com.alive.async.awaitable",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Async (Unity Awaitable)",
   "description": "Unity 6 Awaitable bridge for writing async Alive activities without extra dependencies.",
   "unity": "2022.3",
@@ -12,7 +12,7 @@
     "unity6"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {

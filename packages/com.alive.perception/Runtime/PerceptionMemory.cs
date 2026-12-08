@@ -423,6 +423,12 @@ namespace Alive.Perception
     public sealed class PerceptionModule : IAliveModule
     {
         public string ModuleId => "com.alive.perception";
-        public void Register(IAliveCatalogBuilder builder) { }
+
+        public void Register(IAliveCatalogBuilder builder)
+        {
+            builder
+                .RegisterType<BeliefStore>("alive.perception.belief_store", "Subjective Belief Store")
+                .RegisterType<BeliefPropagationHub>("alive.perception.belief_hub", "Belief Propagation Hub");
+        }
     }
 }

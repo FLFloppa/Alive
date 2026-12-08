@@ -40,6 +40,15 @@ namespace Alive.FSM
         void OnStateEntered();
     }
 
+    /// <summary>
+    /// Optional diagnostic seam allowing FSM transition triggers to report why they have not fired yet.
+    /// </summary>
+    public interface ITransitionTriggerExplainer
+    {
+        string? RelatedFactId { get; }
+        string DescribeNotTriggered(in ExplainContext context, bool stateCompleted, ActivityOutcome stateOutcome);
+    }
+
     public sealed class FactTransitionTrigger<T> : ITransitionTriggerDefinition
     {
         private readonly FactKey<T> _key;
@@ -64,16 +73,20 @@ namespace Alive.FSM
         }
 
         public ITransitionTriggerInstance Bind(IBindContext context)
-            => new Instance(context.Knowledge.BindRead(_key, _lookup), _predicate, _resultWhenMissing);
+            => new Instance(_key.Id, context.Knowledge.BindRead(_key, _lookup), _predicate, _resultWhenMissing);
 
-        private sealed class Instance : ITransitionTriggerInstance
+        private sealed class Instance : ITransitionTriggerInstance, ITransitionTriggerExplainer
         {
+            private readonly string _factId;
             private readonly FactReader<T> _reader;
             private readonly Func<T, bool> _predicate;
             private readonly bool _resultWhenMissing;
 
-            public Instance(FactReader<T> reader, Func<T, bool> predicate, bool resultWhenMissing)
+            public string? RelatedFactId => _factId;
+
+            public Instance(string factId, FactReader<T> reader, Func<T, bool> predicate, bool resultWhenMissing)
             {
+                _factId = factId;
                 _reader = reader;
                 _predicate = predicate;
                 _resultWhenMissing = resultWhenMissing;
@@ -81,6 +94,12 @@ namespace Alive.FSM
 
             public bool IsTriggered(in TickContext tick, bool stateCompleted, ActivityOutcome stateOutcome)
                 => _reader.TryGet(out var value) ? _predicate(value) : _resultWhenMissing;
+
+            public string DescribeNotTriggered(in ExplainContext context, bool stateCompleted, ActivityOutcome stateOutcome)
+            {
+                string valText = _reader.TryGet(out var value) ? (value?.ToString() ?? "null") : "<missing>";
+                return $"Fact '{_factId}' = {valText} did not satisfy transition predicate";
+            }
 
             public void OnStateEntered() { }
             public void Dispose() { }
@@ -102,16 +121,20 @@ namespace Alive.FSM
         }
 
         public ITransitionTriggerInstance Bind(IBindContext context)
-            => new Instance(context.Signals, _signalKey, _filter);
+            => new Instance(_signalKey.Id, context.Signals, _signalKey, _filter);
 
-        private sealed class Instance : ITransitionTriggerInstance
+        private sealed class Instance : ITransitionTriggerInstance, ITransitionTriggerExplainer
         {
+            private readonly string _signalId;
             private readonly IDisposable _subscription;
             private readonly Func<T, bool>? _filter;
             private bool _latched;
 
-            public Instance(ISignalBus signals, SignalKey<T> key, Func<T, bool>? filter)
+            public string? RelatedFactId => null;
+
+            public Instance(string signalId, ISignalBus signals, SignalKey<T> key, Func<T, bool>? filter)
             {
+                _signalId = signalId;
                 _filter = filter;
                 _subscription = signals.Observe(key).Subscribe(OnSignal);
             }
@@ -126,6 +149,9 @@ namespace Alive.FSM
 
             public bool IsTriggered(in TickContext tick, bool stateCompleted, ActivityOutcome stateOutcome)
                 => _latched;
+
+            public string DescribeNotTriggered(in ExplainContext context, bool stateCompleted, ActivityOutcome stateOutcome)
+                => $"Signal '{_signalId}' has not been received in the current state";
 
             public void OnStateEntered() => _latched = false;
             public void Dispose() => _subscription.Dispose();

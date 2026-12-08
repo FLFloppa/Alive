@@ -43,6 +43,7 @@ namespace Alive.Editor.Graph
         private ToolbarSearchField? _nodeSearchField;
         private ToolbarToggle? _liveFollowToggle;
         private ToolbarButton? _liveAgentBtn;
+        private ToolbarToggle? _heatmapToggle;
         private ToolbarToggle? _sidebarToggle;
         private TwoPaneSplitView? _splitView;
         private VisualElement? _inspectorSidebar;
@@ -100,6 +101,7 @@ namespace Alive.Editor.Graph
             Selection.selectionChanged += OnSelectionChanged;
             EditorApplication.playModeStateChanged += OnPlayModeChanged;
             AliveTimeTravelBridge.Changed += OnTimeTravelChanged;
+            AliveGraphHeatmapBridge.Changed += OnHeatmapChanged;
         }
 
         private void OnDisable()
@@ -108,6 +110,7 @@ namespace Alive.Editor.Graph
             Selection.selectionChanged -= OnSelectionChanged;
             EditorApplication.playModeStateChanged -= OnPlayModeChanged;
             AliveTimeTravelBridge.Changed -= OnTimeTravelChanged;
+            AliveGraphHeatmapBridge.Changed -= OnHeatmapChanged;
             if (_asset != null)
             {
                 GraphLayoutSidecarStore.Save(_asset, _layout);
@@ -137,7 +140,7 @@ namespace Alive.Editor.Graph
                 value = _asset
             };
             _assetField.AddToClassList("alive-no-label");
-            _assetField.style.width = 296;
+            _assetField.style.width = 208;
             _assetField.style.marginRight = 4;
             _assetField.RegisterValueChangedCallback(evt => LoadAsset(evt.newValue as AliveBlueprintAsset));
             toolbar.Add(_assetField);
@@ -147,6 +150,31 @@ namespace Alive.Editor.Graph
             toolbar.Add(MakeToolbarSep());
 
             toolbar.Add(new ToolbarButton(ValidateBlueprint) { text = "✓ Validate", tooltip = "Compile & run Bind-phase Capability validation" });
+            toolbar.Add(new ToolbarButton(() =>
+            {
+                if (AliveGraphHeatmapBridge.OpenSimulationLabHandler != null)
+                {
+                    AliveGraphHeatmapBridge.OpenSimulationLabHandler(_asset);
+                }
+                else
+                {
+                    EditorApplication.ExecuteMenuItem("Tools/Alive/Simulation Lab");
+                }
+            }) { text = "⚡ Simulate", tooltip = "Open Fast-Forward Simulation Lab to run headless coverage & thrashing checks" });
+
+            toolbar.Add(new ToolbarButton(OpenPromptCompiler)
+            {
+                text = "✦ Prompt",
+                tooltip = "Natural Language -> Native Zero-GC Blueprint Compiler (Ctrl+K)"
+            });
+
+            _heatmapToggle = new ToolbarToggle { text = "Heatmap", value = AliveGraphHeatmapBridge.IsOverlayVisible };
+            _heatmapToggle.tooltip = "Toggle Simulation Lab coverage & dead-branch heatmap on graph cards";
+            _heatmapToggle.style.display = AliveGraphHeatmapBridge.Current != null && ReferenceEquals(AliveGraphHeatmapBridge.Current.Asset, _asset)
+                ? DisplayStyle.Flex
+                : DisplayStyle.None;
+            _heatmapToggle.RegisterValueChangedCallback(evt => AliveGraphHeatmapBridge.IsOverlayVisible = evt.newValue);
+            toolbar.Add(_heatmapToggle);
             toolbar.Add(new ToolbarButton(() =>
             {
                 if (_asset != null)
@@ -169,7 +197,7 @@ namespace Alive.Editor.Graph
             toolbar.Add(MakeToolbarSep());
 
             _nodeSearchField = new ToolbarSearchField();
-            _nodeSearchField.style.width = 176;
+            _nodeSearchField.style.width = 132;
             _nodeSearchField.tooltip = "Search nodes by ID, name, or key (Ctrl+F) and press Enter to jump";
             _nodeSearchField.RegisterCallback<KeyDownEvent>(evt =>
             {
@@ -380,6 +408,25 @@ namespace Alive.Editor.Graph
             TickLiveOverlay();
         }
 
+        private void OnHeatmapChanged()
+        {
+            SyncHeatmapToolbar();
+            PushLiveOverlayToActiveView();
+            if (AliveGraphHeatmapBridge.IsActiveFor(_asset) && AliveGraphHeatmapBridge.Current != null)
+            {
+                SetStatus($"Heatmap: {AliveGraphHeatmapBridge.Current.SummaryLine}", isError: false);
+            }
+        }
+
+        private void SyncHeatmapToolbar()
+        {
+            if (_heatmapToggle == null) return;
+            bool hasForAsset = AliveGraphHeatmapBridge.Current != null && _asset != null &&
+                               ReferenceEquals(AliveGraphHeatmapBridge.Current.Asset, _asset);
+            _heatmapToggle.style.display = hasForAsset ? DisplayStyle.Flex : DisplayStyle.None;
+            _heatmapToggle.SetValueWithoutNotify(AliveGraphHeatmapBridge.IsOverlayVisible);
+        }
+
         private void TickLiveOverlay()
         {
             if (_hotReloadBtn != null)
@@ -526,6 +573,7 @@ namespace Alive.Editor.Graph
             }
 
             RebuildActiveScope();
+            SyncHeatmapToolbar();
         }
 
         private void OnUndoRedo()
@@ -542,6 +590,7 @@ namespace Alive.Editor.Graph
             }
 
             RebuildActiveScope();
+            SyncHeatmapToolbar();
         }
 
         private void RebuildActiveScope()
@@ -638,6 +687,7 @@ namespace Alive.Editor.Graph
             _selectedLayoutKey = null;
             _customInspectorBuilder = null;
             RebuildActiveScope();
+            SyncHeatmapToolbar();
         }
 
         private void DrillInto(ActivityNodeModel targetNode, string label, string childKeyPrefix)
@@ -647,6 +697,7 @@ namespace Alive.Editor.Graph
             _selectedLayoutKey = childKeyPrefix;
             _customInspectorBuilder = null;
             RebuildActiveScope();
+            SyncHeatmapToolbar();
         }
 
     }

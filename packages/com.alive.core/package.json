@@ -1,6 +1,6 @@
 {
   "name": "com.alive.core",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Core",
   "description": "Pure C# runtime for the Alive modular AI framework: composable activities, typed knowledge scopes, signals, and deterministic time.",
   "unity": "2022.3",

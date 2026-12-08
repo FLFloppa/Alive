@@ -1,6 +1,6 @@
 {
   "name": "com.alive.fsm",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive FSM",
   "description": "Finite and hierarchical state machines built on Alive activities.",
   "unity": "2022.3",
@@ -12,7 +12,7 @@
     "state-machine"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {

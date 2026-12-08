@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 using Alive.Core;
 
 namespace Alive.Composition
@@ -85,7 +86,7 @@ namespace Alive.Composition
             }
         }
 
-        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy
+        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, IDecisionExplainer
         {
             private readonly BoundLayer[] _layers;
             private int _activeIndex = -1;
@@ -98,6 +99,47 @@ namespace Alive.Composition
             public Instance(NodePath path, BoundLayer[] layers) : base(path)
             {
                 _layers = layers;
+            }
+
+            public void ExplainWhyNot(NodePath targetPath, in ExplainContext context, List<WhyNotReason> reasons)
+            {
+                int targetIdx = -1;
+                for (int i = 0; i < _layers.Length; i++)
+                {
+                    if (_layers[i].Activity.Path.IsAncestorOrEqualOf(targetPath))
+                    {
+                        targetIdx = i;
+                        break;
+                    }
+                }
+
+                if (targetIdx < 0 || targetIdx == _activeIndex)
+                {
+                    return;
+                }
+
+                var probeTick = new TickContext(context.AgentId, new SimulationTime(context.ElapsedSeconds, 0f, 0), new DeterministicRandom(1), null, null);
+                if (!_layers[targetIdx].Condition.Evaluate(in probeTick))
+                {
+                    string detail = _layers[targetIdx].Condition is IDescribableCondition desc
+                        ? desc.DescribeFailure(in context)
+                        : $"Layer #{targetIdx + 1} condition evaluated false.";
+                    string? factId = _layers[targetIdx].Condition is IDescribableCondition fDesc ? fDesc.RelatedFactId : null;
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.ConditionFalse,
+                        $"Layer '{_layers[targetIdx].Activity.Path.LocalId}' condition is FALSE",
+                        detail,
+                        relatedFactId: factId));
+                }
+                else if (_activeIndex >= 0 && _activeIndex < targetIdx)
+                {
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.HigherPrioritySibling,
+                        $"Preempted by higher-priority layer '{_layers[_activeIndex].Activity.Path.LocalId}' (#{_activeIndex + 1} vs #{targetIdx + 1})",
+                        $"Layer '{_layers[targetIdx].Activity.Path.LocalId}' is eligible, but layer #{_activeIndex + 1} has higher priority in stack '{Path.LocalId}'."));
+                }
             }
 
             protected override ActivityStatus OnEnter(in TickContext tick)

@@ -11,6 +11,8 @@
     "Alive.Unity",
     "Alive.Unity.Navigation",
     "Alive.Unity.Authoring",
+    "Alive.Unity.Authoring.Editor",
+    "Alive.LLM",
     "Alive.Unity.Editor",
     "Alive.Editor.Graph"
   ],

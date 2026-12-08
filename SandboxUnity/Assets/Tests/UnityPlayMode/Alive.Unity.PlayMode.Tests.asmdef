@@ -8,6 +8,7 @@
     "Alive.Composition",
     "Alive.Intents",
     "Alive.Navigation",
+    "Alive.Perception",
     "Alive.Scheduling",
     "Alive.Unity",
     "Alive.Unity.Navigation",

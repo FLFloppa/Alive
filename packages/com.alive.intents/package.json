@@ -1,6 +1,6 @@
 {
   "name": "com.alive.intents",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Intents",
   "description": "Typed actuation channels (movement, look, animation, audio, or custom) with pluggable arbitration policies.",
   "unity": "2022.3",
@@ -13,7 +13,7 @@
     "actuation"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {

@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 using Alive.Core;
 
 namespace Alive.Composition
@@ -38,7 +39,7 @@ namespace Alive.Composition
                 InterruptMode);
         }
 
-        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy
+        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, IDecisionExplainer
         {
             private readonly IConditionInstance _condition;
             private readonly IActivityInstance _child;
@@ -59,6 +60,24 @@ namespace Alive.Composition
                 _condition = condition;
                 _child = child;
                 _interruptMode = interruptMode;
+            }
+
+            public void ExplainWhyNot(NodePath targetPath, in ExplainContext context, List<WhyNotReason> reasons)
+            {
+                var probeTick = new TickContext(context.AgentId, new SimulationTime(context.ElapsedSeconds, 0f, 0), new DeterministicRandom(1), null, null);
+                if (!_condition.Evaluate(in probeTick))
+                {
+                    string detail = _condition is IDescribableCondition desc
+                        ? desc.DescribeFailure(in context)
+                        : $"Guard condition on '{Path.LocalId}' evaluated false.";
+                    string? factId = _condition is IDescribableCondition fDesc ? fDesc.RelatedFactId : null;
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.ConditionFalse,
+                        $"Guard '{Path.LocalId}' condition is FALSE",
+                        detail,
+                        relatedFactId: factId));
+                }
             }
 
             protected override ActivityStatus OnEnter(in TickContext tick)

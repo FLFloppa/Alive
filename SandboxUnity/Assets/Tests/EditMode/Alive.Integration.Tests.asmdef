@@ -20,7 +20,8 @@
     "Alive.SpatialQuery",
     "Alive.GOAP",
     "Alive.LLM.OpenAI",
-    "Alive.Navigation"
+    "Alive.Navigation",
+    "Alive.Simulation"
   ],
   "includePlatforms": [
     "Editor"

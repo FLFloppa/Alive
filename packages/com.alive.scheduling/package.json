@@ -1,6 +1,6 @@
 {
   "name": "com.alive.scheduling",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Scheduling & AI-LOD",
   "description": "Frame-budgeted agent scheduling with sleep hints and distance/importance AI-LOD policies.",
   "unity": "2022.3",
@@ -12,7 +12,7 @@
     "time-slicing"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {

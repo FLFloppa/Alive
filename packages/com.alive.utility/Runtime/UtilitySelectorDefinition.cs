@@ -95,6 +95,7 @@ namespace Alive.Utility
                 var optCtx = context.ForChild(new NodeId(opt.OptionId));
                 var act = opt.Activity.Bind(optCtx);
                 bound[i] = new BoundOption(
+                    opt,
                     opt.OptionId,
                     act,
                     considerations,
@@ -108,14 +109,27 @@ namespace Alive.Utility
             var boundMods = new IUtilityScoreModifierInstance[ScoreModifiers.Count];
             for (int i = 0; i < boundMods.Length; i++) boundMods[i] = ScoreModifiers[i].Bind(context);
 
-            return new Instance(context.CurrentPath, bound, Aggregator, SelectionPolicy, boundMods, MinThreshold, maxConsiderations);
+            return new Instance(
+                context.CurrentPath,
+                context.AgentId,
+                context.Capabilities,
+                context.Catalog,
+                bound,
+                Aggregator,
+                SelectionPolicy,
+                boundMods,
+                ScoreModifiers,
+                MinThreshold,
+                maxConsiderations);
         }
 
         private sealed class BoundOption
         {
+            public readonly UtilityOptionDefinition SourceDefinition;
             public readonly string Id;
             public readonly IActivityInstance Activity;
             public readonly IConsiderationInstance[] Considerations;
+            public readonly float[] LastConsiderationScores;
             public readonly IReadOnlyList<string> Tags;
             public readonly float Weight;
             public readonly float InertiaBonus;
@@ -127,6 +141,7 @@ namespace Alive.Utility
             public bool LastOnCooldown;
 
             public BoundOption(
+                UtilityOptionDefinition sourceDefinition,
                 string id,
                 IActivityInstance activity,
                 IConsiderationInstance[] considerations,
@@ -136,9 +151,11 @@ namespace Alive.Utility
                 double minCommitSeconds,
                 double cooldownSeconds)
             {
+                SourceDefinition = sourceDefinition;
                 Id = id;
                 Activity = activity;
                 Considerations = considerations;
+                LastConsiderationScores = considerations.Length > 0 ? new float[considerations.Length] : Array.Empty<float>();
                 Tags = tags;
                 Weight = weight;
                 InertiaBonus = inertiaBonus;
@@ -147,12 +164,16 @@ namespace Alive.Utility
             }
         }
 
-        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, ISnapshotable, IDiagnosticInspectable
+        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, ISnapshotable, IDiagnosticInspectable, IDecisionExplainer, IWhatIfEvaluator
         {
+            private readonly AgentId _agentId;
+            private readonly ICapabilityResolver _capabilities;
+            private readonly ITypeCatalog _catalog;
             private readonly BoundOption[] _options;
             private readonly IScoreAggregator _aggregator;
             private readonly IUtilitySelectionPolicy _selectionPolicy;
             private readonly IUtilityScoreModifierInstance[] _modifiers;
+            private readonly IReadOnlyList<IUtilityScoreModifierDefinition> _sourceModifiers;
             private readonly float _minThreshold;
             private readonly float[] _scratchScores;
             private readonly float[] _effectiveScores;
@@ -169,18 +190,26 @@ namespace Alive.Utility
 
             public Instance(
                 NodePath path,
+                AgentId agentId,
+                ICapabilityResolver capabilities,
+                ITypeCatalog catalog,
                 BoundOption[] options,
                 IScoreAggregator aggregator,
                 IUtilitySelectionPolicy selectionPolicy,
                 IUtilityScoreModifierInstance[] modifiers,
+                IReadOnlyList<IUtilityScoreModifierDefinition> sourceModifiers,
                 float minThreshold,
                 int maxConsiderations)
                 : base(path)
             {
+                _agentId = agentId;
+                _capabilities = capabilities;
+                _catalog = catalog;
                 _options = options;
                 _aggregator = aggregator;
                 _selectionPolicy = selectionPolicy;
                 _modifiers = modifiers;
+                _sourceModifiers = sourceModifiers;
                 _minThreshold = minThreshold;
                 _scratchScores = maxConsiderations > 0 ? new float[maxConsiderations] : Array.Empty<float>();
                 _effectiveScores = options.Length > 0 ? new float[options.Length] : Array.Empty<float>();
@@ -341,6 +370,272 @@ namespace Alive.Utility
                 }
             }
 
+            public void ExplainWhyNot(NodePath targetPath, in ExplainContext context, List<WhyNotReason> reasons)
+            {
+                int targetIndex = FindOptionIndexForPath(targetPath);
+                if (targetIndex < 0 || targetIndex == _activeIndex)
+                {
+                    return;
+                }
+
+                var opt = _options[targetIndex];
+                double now = context.ElapsedSeconds;
+
+                if (now < opt.CooldownUntilSeconds)
+                {
+                    double remaining = opt.CooldownUntilSeconds - now;
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.Cooldown,
+                        $"Option '{opt.Id}' is on cooldown ({remaining.ToString("0.00", CultureInfo.InvariantCulture)}s left)",
+                        $"Cooldown is {opt.CooldownSeconds.ToString("0.00", CultureInfo.InvariantCulture)}s and expires at t={opt.CooldownUntilSeconds.ToString("0.00", CultureInfo.InvariantCulture)}s.",
+                        suggestedFix: $"Reduce CooldownSeconds on '{opt.Id}' if it should re-enter sooner."));
+                    return;
+                }
+
+                if (_activeIndex >= 0 && IsActive(_options[_activeIndex].Activity))
+                {
+                    var activeOpt = _options[_activeIndex];
+                    double elapsedActive = now - _activeEnteredAtSeconds;
+                    if (elapsedActive < activeOpt.MinCommitSeconds)
+                    {
+                        double remaining = activeOpt.MinCommitSeconds - elapsedActive;
+                        reasons.Add(new WhyNotReason(
+                            Path,
+                            WhyNotCategory.MinCommitLock,
+                            $"Locked by '{activeOpt.Id}' MinCommit ({remaining.ToString("0.00", CultureInfo.InvariantCulture)}s left)",
+                            $"Active option '{activeOpt.Id}' cannot be preempted for {activeOpt.MinCommitSeconds.ToString("0.00", CultureInfo.InvariantCulture)}s (started at t={_activeEnteredAtSeconds.ToString("0.00", CultureInfo.InvariantCulture)}s).",
+                            suggestedFix: $"Lower MinCommitSeconds on '{activeOpt.Id}' to allow faster switching."));
+                    }
+                }
+
+                string? weakestFactId = null;
+                string? weakestName = null;
+                float weakestScore = float.PositiveInfinity;
+                var breakdownParts = new List<string>(opt.Considerations.Length);
+
+                for (int c = 0; c < opt.Considerations.Length; c++)
+                {
+                    float cs = c < opt.LastConsiderationScores.Length ? opt.LastConsiderationScores[c] : 0f;
+                    string cname = opt.Considerations[c].Name;
+                    breakdownParts.Add($"{cname}={cs.ToString("0.00", CultureInfo.InvariantCulture)}");
+                    if (cs < weakestScore)
+                    {
+                        weakestScore = cs;
+                        weakestName = cname;
+                        weakestFactId = opt.Considerations[c] is IFactReferencingConsideration fref ? fref.FactId : null;
+                    }
+                }
+
+                string breakdown = breakdownParts.Count > 0 ? string.Join(", ", breakdownParts) : "no considerations";
+
+                if (opt.LastEffectiveScore < _minThreshold)
+                {
+                    string vetoNote = weakestScore <= 0.0001f && weakestName != null
+                        ? $" Consideration '{weakestName}' scored 0.00 (zero-veto)."
+                        : string.Empty;
+
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.BelowThreshold,
+                        $"Score {opt.LastEffectiveScore.ToString("0.00", CultureInfo.InvariantCulture)} is below MinThreshold ({_minThreshold.ToString("0.###", CultureInfo.InvariantCulture)})",
+                        $"Option '{opt.Id}' factors: [{breakdown}], weight={opt.Weight.ToString("0.##", CultureInfo.InvariantCulture)}.{vetoNote}",
+                        deltaToWin: _minThreshold - opt.LastEffectiveScore,
+                        relatedFactId: weakestFactId,
+                        suggestedFix: weakestName != null
+                            ? $"Adjust '{weakestName}' response curve or lower MinThreshold."
+                            : "Add a consideration or lower MinThreshold."));
+                    return;
+                }
+
+                if (_activeIndex >= 0)
+                {
+                    var winner = _options[_activeIndex];
+                    float winnerScoreToBeat = winner.LastRawScore + winner.InertiaBonus;
+                    float delta = winnerScoreToBeat - opt.LastEffectiveScore;
+                    if (delta >= 0f)
+                    {
+                        string inertiaNote = winner.InertiaBonus > 0f
+                            ? $" (includes +{winner.InertiaBonus.ToString("0.00", CultureInfo.InvariantCulture)} inertia)"
+                            : string.Empty;
+
+                        float baseUnweighted = opt.Weight > 0.0001f ? opt.LastRawScore / opt.Weight : 0f;
+                        string suggestedFix = baseUnweighted > 0.0001f
+                            ? $"Raise '{opt.Id}' Weight above {((winnerScoreToBeat / baseUnweighted) + 0.05f).ToString("0.00", CultureInfo.InvariantCulture)}" +
+                              (winner.InertiaBonus > 0f ? $" or reduce '{winner.Id}' InertiaBonus." : ".")
+                            : $"Boost '{weakestName ?? "considerations"}' on '{opt.Id}' so its score exceeds {winnerScoreToBeat.ToString("0.00", CultureInfo.InvariantCulture)}.";
+
+                        reasons.Add(new WhyNotReason(
+                            Path,
+                            WhyNotCategory.ScoreLost,
+                            $"Lost to '{winner.Id}' by {delta.ToString("0.00", CultureInfo.InvariantCulture)} ({opt.LastEffectiveScore.ToString("0.00", CultureInfo.InvariantCulture)} vs {winnerScoreToBeat.ToString("0.00", CultureInfo.InvariantCulture)})",
+                            $"'{opt.Id}': [{breakdown}] × w={opt.Weight.ToString("0.##", CultureInfo.InvariantCulture)} = {opt.LastEffectiveScore.ToString("0.00", CultureInfo.InvariantCulture)}; winner '{winner.Id}' = {winnerScoreToBeat.ToString("0.00", CultureInfo.InvariantCulture)}{inertiaNote}.",
+                            deltaToWin: delta,
+                            relatedFactId: weakestFactId,
+                            suggestedFix: suggestedFix));
+                    }
+                }
+            }
+
+            public WhatIfEvaluationReport EvaluateWhatIf(
+                IKnowledgeScope counterfactualKnowledge,
+                double elapsedSeconds,
+                IReadOnlyDictionary<string, float>? parameterOverrides = null)
+            {
+                if (counterfactualKnowledge == null)
+                {
+                    throw new ArgumentNullException(nameof(counterfactualKnowledge));
+                }
+
+                var detachedCtx = DetachedBindContext.Create(_agentId, Path, counterfactualKnowledge, _capabilities, null, _catalog);
+                var syntheticTick = new TickContext(_agentId, new SimulationTime(elapsedSeconds, 0.016f, 0), new DeterministicRandom(1), null, null);
+
+                var tempDisposables = new List<IDisposable>(_options.Length * 3);
+                var factIds = new List<string>(8);
+                var factIdSet = new HashSet<string>(StringComparer.Ordinal);
+                var tunables = new List<WhatIfTunableParameter>(_options.Length * 2);
+                var effectiveScores = new float[_options.Length];
+                var rawScores = new float[_options.Length];
+                var onCooldownFlags = new bool[_options.Length];
+                var appliedWeights = new float[_options.Length];
+                var appliedInertias = new float[_options.Length];
+                var factorLists = new List<WhatIfFactorScore>[_options.Length];
+
+                try
+                {
+                    var boundMods = new IUtilityScoreModifierInstance[_sourceModifiers.Count];
+                    for (int m = 0; m < _sourceModifiers.Count; m++)
+                    {
+                        boundMods[m] = _sourceModifiers[m].Bind(detachedCtx);
+                        tempDisposables.Add(boundMods[m]);
+                    }
+
+                    for (int i = 0; i < _options.Length; i++)
+                    {
+                        var opt = _options[i];
+                        var def = opt.SourceDefinition;
+
+                        string weightKey = "weight:" + opt.Id;
+                        float weight = opt.Weight;
+                        if (parameterOverrides != null && parameterOverrides.TryGetValue(weightKey, out float wOverride))
+                        {
+                            weight = wOverride;
+                        }
+
+                        string inertiaKey = "inertia:" + opt.Id;
+                        float inertia = opt.InertiaBonus;
+                        if (parameterOverrides != null && parameterOverrides.TryGetValue(inertiaKey, out float iOverride))
+                        {
+                            inertia = iOverride;
+                        }
+
+                        appliedWeights[i] = weight;
+                        appliedInertias[i] = inertia;
+
+                        tunables.Add(new WhatIfTunableParameter(weightKey, opt.Id, $"{opt.Id} Weight", opt.Weight, 0f, MathF.Max(3f, opt.Weight * 2f)));
+                        if (opt.InertiaBonus > 0f || i == _activeIndex)
+                        {
+                            tunables.Add(new WhatIfTunableParameter(inertiaKey, opt.Id, $"{opt.Id} Inertia", opt.InertiaBonus, 0f, MathF.Max(1f, opt.InertiaBonus * 2f)));
+                        }
+
+                        bool onCooldown = elapsedSeconds < opt.CooldownUntilSeconds && i != _activeIndex;
+                        onCooldownFlags[i] = onCooldown;
+
+                        int consCount = def.Considerations.Count;
+                        var factors = new List<WhatIfFactorScore>(consCount);
+                        var localScores = consCount > 0 ? new float[consCount] : Array.Empty<float>();
+
+                        for (int c = 0; c < consCount; c++)
+                        {
+                            var cDef = def.Considerations[c];
+                            var cInst = cDef.Bind(detachedCtx);
+                            tempDisposables.Add(cInst);
+
+                            string? fId = cDef is IFactReferencingConsideration defRef
+                                ? defRef.FactId
+                                : (cInst is IFactReferencingConsideration instRef ? instRef.FactId : null);
+
+                            if (!string.IsNullOrEmpty(fId) && factIdSet.Add(fId!))
+                            {
+                                factIds.Add(fId!);
+                            }
+
+                            float cs = cInst.Score(in syntheticTick);
+                            localScores[c] = cs;
+                            factors.Add(new WhatIfFactorScore(cInst.Name, cs, fId));
+                        }
+
+                        factorLists[i] = factors;
+
+                        if (onCooldown)
+                        {
+                            rawScores[i] = 0f;
+                            effectiveScores[i] = float.NegativeInfinity;
+                        }
+                        else
+                        {
+                            float raw = _aggregator.Aggregate(new ReadOnlySpan<float>(localScores, 0, consCount)) * weight;
+                            for (int m = 0; m < boundMods.Length; m++)
+                            {
+                                raw = boundMods[m].ModifyScore(opt.Id, opt.Tags, raw, in syntheticTick);
+                            }
+
+                            rawScores[i] = raw;
+                            effectiveScores[i] = i == _activeIndex ? raw + inertia : raw;
+                        }
+                    }
+
+                    int winnerIndex = _selectionPolicy.SelectWinner(
+                        new ReadOnlySpan<float>(effectiveScores, 0, _options.Length),
+                        _minThreshold,
+                        syntheticTick.Random);
+
+                    var optionReports = new List<WhatIfOptionScore>(_options.Length);
+                    for (int i = 0; i < _options.Length; i++)
+                    {
+                        var opt = _options[i];
+                        optionReports.Add(new WhatIfOptionScore(
+                            opt.Id,
+                            opt.Activity.Path,
+                            rawScores[i],
+                            onCooldownFlags[i] ? 0f : effectiveScores[i],
+                            i == winnerIndex,
+                            onCooldownFlags[i],
+                            appliedWeights[i],
+                            i == _activeIndex ? appliedInertias[i] : 0f,
+                            factorLists[i]));
+                    }
+
+                    return new WhatIfEvaluationReport(
+                        Path,
+                        winnerIndex >= 0 ? _options[winnerIndex].Id : string.Empty,
+                        _activeIndex >= 0 ? _options[_activeIndex].Id : string.Empty,
+                        optionReports,
+                        factIds,
+                        tunables);
+                }
+                finally
+                {
+                    for (int i = 0; i < tempDisposables.Count; i++)
+                    {
+                        tempDisposables[i].Dispose();
+                    }
+                }
+            }
+
+            private int FindOptionIndexForPath(NodePath targetPath)
+            {
+                for (int i = 0; i < _options.Length; i++)
+                {
+                    if (_options[i].Activity.Path.IsAncestorOrEqualOf(targetPath))
+                    {
+                        return i;
+                    }
+                }
+
+                return -1;
+            }
+
             private ActivityStatus EvaluateAndStep(in TickContext tick)
             {
                 bool lockedByMinCommit = _activeIndex >= 0 &&
@@ -435,6 +730,7 @@ namespace Alive.Utility
                         {
                             float cs = opt.Considerations[c].Score(in tick);
                             _scratchScores[c] = cs;
+                            opt.LastConsiderationScores[c] = cs;
                             traceCons?.Add((opt.Considerations[c].Name, cs));
                         }
 

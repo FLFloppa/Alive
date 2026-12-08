@@ -632,6 +632,7 @@ namespace Alive.Unity.Authoring
         };
         public float weight = 1f;
         public float inertiaBonus = 0.1f;
+        public double minCommitSeconds = 0.0;
         public double cooldownSeconds = 0.0;
         [SerializeReference] public ActivityNodeModel? activity = null;
     }
@@ -688,7 +689,7 @@ namespace Alive.Unity.Authoring
                     compiled,
                     opt.weight,
                     opt.inertiaBonus,
-                    0.0,
+                    opt.minCommitSeconds,
                     opt.cooldownSeconds,
                     opt.optionTags.Count > 0 ? opt.optionTags : null);
             }

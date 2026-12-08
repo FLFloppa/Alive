@@ -1,8 +1,8 @@
 {
   "name": "com.alive.perception",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Perception",
-  "description": "Subjective agent perception memory with typed stimuli, configurable decay, and fact/signal projection.",
+  "description": "Subjective agent perception memory, typed Belief<T> epistemic propagation, decay, and refutation.",
   "unity": "2022.3",
   "keywords": [
     "ai",
@@ -13,7 +13,7 @@
     "sensors"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {

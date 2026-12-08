@@ -1,5 +1,6 @@
 #nullable enable
 using System;
+using System.Collections.Generic;
 using Alive.Core;
 
 namespace Alive.BehaviorTree
@@ -67,7 +68,7 @@ namespace Alive.BehaviorTree
             return new Instance(context.CurrentPath, ReactiveReevaluate, bound);
         }
 
-        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy
+        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, IDecisionExplainer
         {
             private readonly bool _reactive;
             private readonly IActivityInstance[] _children;
@@ -82,6 +83,44 @@ namespace Alive.BehaviorTree
             {
                 _reactive = reactive;
                 _children = children;
+            }
+
+            public void ExplainWhyNot(NodePath targetPath, in ExplainContext context, List<WhyNotReason> reasons)
+            {
+                int targetIdx = -1;
+                for (int i = 0; i < _children.Length; i++)
+                {
+                    if (_children[i].Path.IsAncestorOrEqualOf(targetPath))
+                    {
+                        targetIdx = i;
+                        break;
+                    }
+                }
+
+                if (targetIdx < 0 || targetIdx == _activeIndex)
+                {
+                    return;
+                }
+
+                if (_activeIndex >= 0 && _activeIndex < targetIdx)
+                {
+                    var activeChild = _children[_activeIndex];
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.HigherPrioritySibling,
+                        $"Blocked by higher-priority branch '{activeChild.Path.LocalId}' (#{_activeIndex + 1} vs #{targetIdx + 1})",
+                        $"BT Selector '{Path.LocalId}' is currently running branch #{_activeIndex + 1} ('{activeChild.Path.LocalId}'). Branch #{targetIdx + 1} only runs if earlier branches fail.",
+                        suggestedFix: $"Move '{_children[targetIdx].Path.LocalId}' above '{activeChild.Path.LocalId}' or narrow the earlier branch's guard condition."));
+                }
+                else if (_activeIndex >= 0 && targetIdx < _activeIndex)
+                {
+                    var skippedChild = _children[targetIdx];
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.ConditionFalse,
+                        $"Branch '{skippedChild.Path.LocalId}' (#{targetIdx + 1}) was skipped before reaching '{_children[_activeIndex].Path.LocalId}'",
+                        $"Earlier branch '{skippedChild.Path.LocalId}' returned {skippedChild.LastOutcome.Kind} (phase={skippedChild.Phase}), so selector fell through to #{_activeIndex + 1}."));
+                }
             }
 
             protected override ActivityStatus OnEnter(in TickContext tick)
@@ -283,7 +322,7 @@ namespace Alive.BehaviorTree
             return new Instance(context.CurrentPath, bound);
         }
 
-        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, IBtConditionalBranch
+        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, IBtConditionalBranch, IDecisionExplainer
         {
             private readonly IActivityInstance[] _children;
             private int _currentIndex;
@@ -299,6 +338,34 @@ namespace Alive.BehaviorTree
 
             public Instance(NodePath path, IActivityInstance[] children) : base(path)
                 => _children = children;
+
+            public void ExplainWhyNot(NodePath targetPath, in ExplainContext context, List<WhyNotReason> reasons)
+            {
+                int targetIdx = -1;
+                for (int i = 0; i < _children.Length; i++)
+                {
+                    if (_children[i].Path.IsAncestorOrEqualOf(targetPath))
+                    {
+                        targetIdx = i;
+                        break;
+                    }
+                }
+
+                if (targetIdx < 0 || targetIdx == _currentIndex)
+                {
+                    return;
+                }
+
+                if (_currentIndex < targetIdx && _currentIndex >= 0 && _currentIndex < _children.Length)
+                {
+                    var blocker = _children[_currentIndex];
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.SequenceWaiting,
+                        $"Waiting for earlier sequence step '{blocker.Path.LocalId}' (#{_currentIndex + 1} of {_children.Length})",
+                        $"Step #{_currentIndex + 1} ('{blocker.Path.LocalId}') is currently {blocker.Phase} ({blocker.LastOutcome.Kind}); step #{targetIdx + 1} runs only after it succeeds."));
+                }
+            }
 
             public bool CanEnterOrContinue(in TickContext tick)
                 => _children.Length > 0 && _children[0] is IBtConditionalBranch branch && branch.CanEnterOrContinue(in tick);
@@ -430,11 +497,12 @@ namespace Alive.BehaviorTree
         {
             var reader = context.Knowledge.BindRead(_key, _lookup);
             var childInstance = _child != null ? context.BindChild(_child) : null;
-            return new Instance(context.CurrentPath, reader, _predicate, _resultWhenMissing, childInstance, AbortMode, AbortSelfWhenFalse);
+            return new Instance(context.CurrentPath, _key.Id, reader, _predicate, _resultWhenMissing, childInstance, AbortMode, AbortSelfWhenFalse);
         }
 
-        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, IBtConditionalBranch
+        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, IBtConditionalBranch, IDecisionExplainer
         {
+            private readonly string _factId;
             private readonly FactReader<T> _reader;
             private readonly Func<T, bool> _predicate;
             private readonly bool _resultWhenMissing;
@@ -449,6 +517,7 @@ namespace Alive.BehaviorTree
 
             public Instance(
                 NodePath path,
+                string factId,
                 FactReader<T> reader,
                 Func<T, bool> predicate,
                 bool resultWhenMissing,
@@ -457,6 +526,7 @@ namespace Alive.BehaviorTree
                 bool abortSelfWhenFalse)
                 : base(path)
             {
+                _factId = factId;
                 _reader = reader;
                 _predicate = predicate;
                 _resultWhenMissing = resultWhenMissing;
@@ -467,6 +537,23 @@ namespace Alive.BehaviorTree
 
             public bool CanEnterOrContinue(in TickContext tick)
                 => _reader.TryGet(out var value) ? _predicate(value) : _resultWhenMissing;
+
+            public void ExplainWhyNot(NodePath targetPath, in ExplainContext context, List<WhyNotReason> reasons)
+            {
+                bool hasValue = _reader.TryGet(out var value);
+                bool satisfied = hasValue ? _predicate(value) : _resultWhenMissing;
+                if (!satisfied)
+                {
+                    string valText = hasValue ? (value?.ToString() ?? "null") : "<missing>";
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.ConditionFalse,
+                        $"BT Condition on '{_factId}' is FALSE (current = {valText})",
+                        $"Guard '{Path.LocalId}' requires predicate on fact '{_factId}' to evaluate true, but current value is {valText}.",
+                        relatedFactId: _factId,
+                        suggestedFix: $"Set fact '{_factId}' to a value that satisfies the guard predicate."));
+                }
+            }
 
             protected override ActivityStatus OnEnter(in TickContext tick)
             {

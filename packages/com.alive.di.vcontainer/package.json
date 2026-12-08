@@ -1,6 +1,6 @@
 {
   "name": "com.alive.di.vcontainer",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive DI (VContainer)",
   "description": "VContainer integration for registering Alive modules, catalogs, schedulers, and agent capabilities.",
   "unity": "2022.3",
@@ -11,9 +11,9 @@
     "vcontainer"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0",
-    "com.alive.scheduling": "0.1.0",
-    "com.alive.unity": "0.1.0",
+    "com.alive.core": "0.2.0",
+    "com.alive.scheduling": "0.2.0",
+    "com.alive.unity": "0.2.0",
     "jp.hadashikick.vcontainer": "1.19.0"
   },
   "license": "MIT",

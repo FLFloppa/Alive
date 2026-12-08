@@ -190,6 +190,7 @@ namespace Alive.Core
         public ActivityOutcome LastRootOutcome => _rootInstance.LastOutcome;
         public WakeHint NextWakeHint { get; private set; } = WakeHint.Immediate;
         public bool HasPendingWake => _hasPendingWake;
+        public double LastStepElapsedSeconds { get; private set; }
 
         private AgentRuntime(
             AgentBuildOptions options,
@@ -372,6 +373,7 @@ namespace Alive.Core
         public ActivityStatus Step(in SimulationTime time)
         {
             ThrowIfDisposed();
+            LastStepElapsedSeconds = time.ElapsedSeconds;
 
             _hasPendingWake = false;
             _asyncInbox.Drain(_maxAsyncDeliveriesPerStep);
@@ -464,6 +466,151 @@ namespace Alive.Core
         }
 
         public AgentSnapshot CaptureSnapshot() => CaptureSnapshot(includeTransientFacts: false);
+
+        /// <summary>
+        /// Locates a bound Activity instance in the runtime hierarchy by its exact NodePath.
+        /// </summary>
+        public IActivityInstance? FindNodeInstance(NodePath targetPath)
+        {
+            if (!targetPath.IsValid)
+            {
+                return null;
+            }
+
+            return FindNodeRecursive(_rootInstance, targetPath);
+        }
+
+        /// <summary>
+        /// Explains why a specific node in the Activity tree is not currently running by walking
+        /// every ancestor (and the target itself) that implements IDecisionExplainer.
+        /// </summary>
+        public IReadOnlyList<WhyNotReason> ExplainWhyNot(NodePath targetPath, double? elapsedSeconds = null)
+        {
+            ThrowIfDisposed();
+            var reasons = new List<WhyNotReason>(4);
+            if (!targetPath.IsValid)
+            {
+                return reasons;
+            }
+
+            var chain = new List<IActivityInstance>(8);
+            if (!CollectPathChain(_rootInstance, targetPath, chain) || chain.Count == 0)
+            {
+                return reasons;
+            }
+
+            var target = chain[chain.Count - 1];
+            if (target.Phase == ActivityPhase.Running || target.Phase == ActivityPhase.Stopping)
+            {
+                reasons.Add(new WhyNotReason(
+                    target.Path,
+                    WhyNotCategory.AlreadyActive,
+                    $"'{target.Path.LocalId}' is currently {target.Phase}",
+                    $"Node '{target.Path}' is active right now."));
+                return reasons;
+            }
+
+            var ctx = new ExplainContext(Id, elapsedSeconds ?? LastStepElapsedSeconds, Knowledge);
+            for (int i = 0; i < chain.Count; i++)
+            {
+                if (chain[i] is IDecisionExplainer explainer)
+                {
+                    explainer.ExplainWhyNot(targetPath, in ctx, reasons);
+                }
+            }
+
+            if (reasons.Count == 0 && chain.Count >= 2)
+            {
+                var parent = chain[chain.Count - 2];
+                if (parent.Phase != ActivityPhase.Running && parent.Phase != ActivityPhase.Stopping)
+                {
+                    reasons.Add(new WhyNotReason(
+                        parent.Path,
+                        WhyNotCategory.InactiveParent,
+                        $"Parent '{parent.Path.LocalId}' is {parent.Phase}",
+                        $"'{target.Path.LocalId}' was not entered because its parent '{parent.Path}' is currently {parent.Phase}."));
+                }
+            }
+
+            return reasons;
+        }
+
+        /// <summary>
+        /// Finds the nearest IWhatIfEvaluator for a target node (either the node itself or its closest ancestor).
+        /// </summary>
+        public IWhatIfEvaluator? FindNearestWhatIfEvaluator(NodePath targetPath, out IActivityInstance? ownerInstance)
+        {
+            ThrowIfDisposed();
+            ownerInstance = null;
+            if (!targetPath.IsValid)
+            {
+                return null;
+            }
+
+            var chain = new List<IActivityInstance>(8);
+            if (!CollectPathChain(_rootInstance, targetPath, chain))
+            {
+                return null;
+            }
+
+            for (int i = chain.Count - 1; i >= 0; i--)
+            {
+                if (chain[i] is IWhatIfEvaluator evaluator)
+                {
+                    ownerInstance = chain[i];
+                    return evaluator;
+                }
+            }
+
+            return null;
+        }
+
+        private static IActivityInstance? FindNodeRecursive(IActivityInstance current, NodePath targetPath)
+        {
+            if (current.Path.Equals(targetPath))
+            {
+                return current;
+            }
+
+            if (current is IActivityHierarchy hierarchy)
+            {
+                int count = hierarchy.ChildCount;
+                for (int i = 0; i < count; i++)
+                {
+                    var found = FindNodeRecursive(hierarchy.GetChild(i), targetPath);
+                    if (found != null)
+                    {
+                        return found;
+                    }
+                }
+            }
+
+            return null;
+        }
+
+        private static bool CollectPathChain(IActivityInstance current, NodePath targetPath, List<IActivityInstance> chain)
+        {
+            chain.Add(current);
+            if (current.Path.Equals(targetPath))
+            {
+                return true;
+            }
+
+            if (current is IActivityHierarchy hierarchy)
+            {
+                int count = hierarchy.ChildCount;
+                for (int i = 0; i < count; i++)
+                {
+                    if (CollectPathChain(hierarchy.GetChild(i), targetPath, chain))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            chain.RemoveAt(chain.Count - 1);
+            return false;
+        }
 
         public AgentSnapshot CaptureSnapshot(bool includeTransientFacts)
         {

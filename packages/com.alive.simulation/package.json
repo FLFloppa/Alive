@@ -1,0 +1,29 @@
+{
+  "name": "com.alive.simulation",
+  "version": "0.2.0",
+  "displayName": "Alive Simulation Lab",
+  "description": "Headless fast-forward AI simulation, graph coverage heatmaps, oscillation detection, and demonstration-to-blueprint synthesis.",
+  "unity": "2022.3",
+  "keywords": [
+    "ai",
+    "alive",
+    "simulation",
+    "testing",
+    "coverage",
+    "heatmap",
+    "puppeteer"
+  ],
+  "dependencies": {
+    "com.alive.core": "0.2.0"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "FLFloppa",
+    "url": "https://github.com/FLFloppa"
+  },
+  "documentationUrl": "https://github.com/FLFloppa/Alive#documentation",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/FLFloppa/Alive.git"
+  }
+}

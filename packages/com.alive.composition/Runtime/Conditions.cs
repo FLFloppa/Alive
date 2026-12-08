@@ -20,6 +20,15 @@ namespace Alive.Composition
         bool Evaluate(in TickContext tick);
     }
 
+    /// <summary>
+    /// Optional diagnostic seam allowing condition instances to describe why they evaluated false.
+    /// </summary>
+    public interface IDescribableCondition
+    {
+        string? RelatedFactId { get; }
+        string DescribeFailure(in ExplainContext context);
+    }
+
     public sealed class AlwaysTrueConditionDefinition : IConditionDefinition
     {
         public static readonly AlwaysTrueConditionDefinition Instance = new AlwaysTrueConditionDefinition();
@@ -57,17 +66,21 @@ namespace Alive.Composition
         public IConditionInstance Bind(IBindContext context)
         {
             var reader = context.Knowledge.BindRead(_key, _lookup);
-            return new Instance(reader, _predicate, _resultWhenMissing);
+            return new Instance(_key.Id, reader, _predicate, _resultWhenMissing);
         }
 
-        private sealed class Instance : IConditionInstance
+        private sealed class Instance : IConditionInstance, IDescribableCondition
         {
+            private readonly string _factId;
             private readonly FactReader<T> _reader;
             private readonly Func<T, bool> _predicate;
             private readonly bool _resultWhenMissing;
 
-            public Instance(FactReader<T> reader, Func<T, bool> predicate, bool resultWhenMissing)
+            public string? RelatedFactId => _factId;
+
+            public Instance(string factId, FactReader<T> reader, Func<T, bool> predicate, bool resultWhenMissing)
             {
+                _factId = factId;
                 _reader = reader;
                 _predicate = predicate;
                 _resultWhenMissing = resultWhenMissing;
@@ -75,6 +88,12 @@ namespace Alive.Composition
 
             public bool Evaluate(in TickContext tick)
                 => _reader.TryGet(out var value) ? _predicate(value) : _resultWhenMissing;
+
+            public string DescribeFailure(in ExplainContext context)
+            {
+                string valText = _reader.TryGet(out var value) ? (value?.ToString() ?? "null") : "<missing>";
+                return $"Fact '{_factId}' = {valText} (predicate returned false)";
+            }
 
             public void Dispose() { }
         }
@@ -92,13 +111,16 @@ namespace Alive.Composition
         }
 
         public IConditionInstance Bind(IBindContext context)
-            => new Instance(context.Knowledge.BindRead(_key, _lookup));
+            => new Instance(_key.Id, context.Knowledge.BindRead(_key, _lookup));
 
-        private sealed class Instance : IConditionInstance
+        private sealed class Instance : IConditionInstance, IDescribableCondition
         {
+            private readonly string _factId;
             private readonly FactReader<T> _reader;
-            public Instance(FactReader<T> reader) => _reader = reader;
+            public string? RelatedFactId => _factId;
+            public Instance(string factId, FactReader<T> reader) => (_factId, _reader) = (factId, reader);
             public bool Evaluate(in TickContext tick) => _reader.HasValue;
+            public string DescribeFailure(in ExplainContext context) => $"Required fact '{_factId}' is missing";
             public void Dispose() { }
         }
     }

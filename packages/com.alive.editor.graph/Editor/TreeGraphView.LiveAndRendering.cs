@@ -93,6 +93,12 @@ namespace Alive.Editor.Graph
 
                 if (snapshot == null)
                 {
+                    if (AliveGraphHeatmapBridge.IsActiveFor(_ctx.Asset) && AliveGraphHeatmapBridge.Current != null)
+                    {
+                        ApplyHeatmapOverlay(AliveGraphHeatmapBridge.Current);
+                        return;
+                    }
+
                     foreach (var kv in _liveWidgetsByKey)
                     {
                         kv.Value.StatusBadge.style.display = DisplayStyle.None;
@@ -231,6 +237,78 @@ namespace Alive.Editor.Graph
                     {
                         widgets.StatusBadge.style.display = DisplayStyle.None;
                     }
+                }
+
+                HighlightSelection();
+            }
+
+            private void ApplyHeatmapOverlay(GraphHeatmapSnapshot heatmap)
+            {
+                for (int i = 0; i < _entries.Count; i++)
+                {
+                    var e = _entries[i];
+                    if (!_liveWidgetsByKey.TryGetValue(e.Key, out var widgets)) continue;
+
+                    string? ancestorHint = null;
+                    string? aliasHint = null;
+                    if (_incomingEdgeByChildKey.TryGetValue(e.Key, out var incoming))
+                    {
+                        if (_entryByKey.TryGetValue(incoming.ParentKey, out var pInfo))
+                        {
+                            ancestorHint = pInfo.Model.NodeId.Value;
+                        }
+
+                        if (!string.IsNullOrEmpty(incoming.PortLabel))
+                        {
+                            aliasHint = FormatCleanEdgeLabel(incoming.PortLabel);
+                        }
+                    }
+
+                    var data = heatmap.FindForNode(e.Model.NodeId.Value, ancestorHint, aliasHint);
+                    if (data == null)
+                    {
+                        widgets.StatusBadge.style.display = DisplayStyle.None;
+                        widgets.ScoreContainer.style.display = DisplayStyle.None;
+                        continue;
+                    }
+
+                    Color heatCol = AliveGraphHeatmapBridge.GetHeatColor(data.ActiveRatio, data.IsDeadBranch, data.HasOscillation);
+                    _liveBorderByKey[e.Key] = heatCol;
+
+                    widgets.StatusBadge.style.display = DisplayStyle.Flex;
+                    if (data.HasOscillation)
+                    {
+                        widgets.StatusBadge.text = string.Format(CultureInfo.InvariantCulture, "⚡ THRASH {0:F1}/m", data.SwitchesPerMinute);
+                        widgets.StatusBadge.style.backgroundColor = new Color(0.58f, 0.22f, 0.10f);
+                        _liveBgByKey[e.Key] = new Color(0.24f, 0.14f, 0.10f, 0.96f);
+                    }
+                    else if (data.IsDeadBranch)
+                    {
+                        widgets.StatusBadge.text = "☠ 0% DEAD";
+                        widgets.StatusBadge.style.backgroundColor = new Color(0.48f, 0.14f, 0.16f);
+                        _liveBgByKey[e.Key] = new Color(0.20f, 0.11f, 0.12f, 0.96f);
+                    }
+                    else
+                    {
+                        double pct = data.ActiveRatio * 100.0;
+                        widgets.StatusBadge.text = string.Format(CultureInfo.InvariantCulture, "● {0:F1}% ({1}×)", pct, data.EnterCount);
+                        widgets.StatusBadge.style.backgroundColor = new Color(heatCol.r * 0.45f, heatCol.g * 0.45f, heatCol.b * 0.45f, 0.96f);
+                    }
+
+                    widgets.ScoreContainer.style.display = DisplayStyle.Flex;
+                    string scoreText = !string.IsNullOrEmpty(data.AlertSummary)
+                        ? data.AlertSummary!
+                        : string.Format(CultureInfo.InvariantCulture, "Coverage {0:F1}% • {1} enters", data.ActiveRatio * 100.0, data.EnterCount);
+                    widgets.ScoreLabel.text = scoreText;
+                    widgets.ScoreLabel.tooltip = scoreText;
+                    widgets.ScoreLabel.style.overflow = Overflow.Hidden;
+                    widgets.ScoreLabel.style.textOverflow = TextOverflow.Ellipsis;
+                    widgets.ScoreLabel.style.whiteSpace = WhiteSpace.NoWrap;
+                    widgets.ScoreLabel.style.color = data.IsDeadBranch || data.HasOscillation
+                        ? new Color(1f, 0.78f, 0.68f)
+                        : new Color(0.76f, 0.86f, 0.96f);
+                    widgets.ScoreFill.style.width = Length.Percent(Mathf.Clamp01((float)data.ActiveRatio) * 100f);
+                    widgets.ScoreFill.style.backgroundColor = heatCol;
                 }
 
                 HighlightSelection();

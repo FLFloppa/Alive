@@ -1,6 +1,6 @@
 {
   "name": "com.alive.utility",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Utility AI",
   "description": "Utility AI scoring with response curves, compensation factors, inertia, and live score traces.",
   "unity": "2022.3",
@@ -12,7 +12,7 @@
     "curves"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {

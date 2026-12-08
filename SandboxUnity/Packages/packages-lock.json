@@ -5,7 +5,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.async.unitask": {
@@ -13,7 +13,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
+        "com.alive.core": "0.2.0",
         "com.cysharp.unitask": "2.5.11"
       }
     },
@@ -22,7 +22,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.composition": {
@@ -30,7 +30,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.coordination": {
@@ -38,7 +38,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.core": {
@@ -52,9 +52,9 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
-        "com.alive.scheduling": "0.1.0",
-        "com.alive.unity": "0.1.0",
+        "com.alive.core": "0.2.0",
+        "com.alive.scheduling": "0.2.0",
+        "com.alive.unity": "0.2.0",
         "jp.hadashikick.vcontainer": "1.19.0"
       }
     },
@@ -63,8 +63,8 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
-        "com.alive.unity": "0.1.0"
+        "com.alive.core": "0.2.0",
+        "com.alive.unity": "0.2.0"
       }
     },
     "com.alive.fsm": {
@@ -72,7 +72,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.goap": {
@@ -80,7 +80,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.intents": {
@@ -88,7 +88,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.llm": {
@@ -96,7 +96,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.llm.openai": {
@@ -104,8 +104,8 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
-        "com.alive.llm": "0.1.0",
+        "com.alive.core": "0.2.0",
+        "com.alive.llm": "0.2.0",
         "com.unity.nuget.newtonsoft-json": "3.2.1"
       }
     },
@@ -114,8 +114,8 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
-        "com.alive.intents": "0.1.0"
+        "com.alive.core": "0.2.0",
+        "com.alive.intents": "0.2.0"
       }
     },
     "com.alive.perception": {
@@ -123,7 +123,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.scheduling": {
@@ -131,7 +131,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.serialization.json": {
@@ -139,7 +139,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
+        "com.alive.core": "0.2.0",
         "com.unity.nuget.newtonsoft-json": "3.2.1"
       }
     },
@@ -148,8 +148,16 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
+        "com.alive.core": "0.2.0",
         "com.cysharp.memorypack": "1.22.0"
+      }
+    },
+    "com.alive.simulation": {
+      "version": "file:../../packages/com.alive.simulation",
+      "depth": 0,
+      "source": "local",
+      "dependencies": {
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.smartobjects": {
@@ -157,7 +165,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.spatialquery": {
@@ -165,7 +173,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.alive.unity": {
@@ -173,9 +181,9 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
-        "com.alive.composition": "0.1.0",
-        "com.alive.scheduling": "0.1.0"
+        "com.alive.core": "0.2.0",
+        "com.alive.composition": "0.2.0",
+        "com.alive.scheduling": "0.2.0"
       }
     },
     "com.alive.unity.authoring": {
@@ -183,20 +191,23 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
-        "com.alive.composition": "0.1.0",
-        "com.alive.fsm": "0.1.0",
-        "com.alive.behaviortree": "0.1.0",
-        "com.alive.utility": "0.1.0",
-        "com.alive.intents": "0.1.0",
-        "com.alive.coordination": "0.1.0",
-        "com.alive.smartobjects": "0.1.0",
-        "com.alive.perception": "0.1.0",
-        "com.alive.spatialquery": "0.1.0",
-        "com.alive.goap": "0.1.0",
-        "com.alive.unity": "0.1.0",
-        "com.alive.unity.navigation": "0.1.0",
-        "com.alive.editor.graph": "0.1.0"
+        "com.alive.core": "0.2.0",
+        "com.alive.composition": "0.2.0",
+        "com.alive.fsm": "0.2.0",
+        "com.alive.behaviortree": "0.2.0",
+        "com.alive.utility": "0.2.0",
+        "com.alive.intents": "0.2.0",
+        "com.alive.coordination": "0.2.0",
+        "com.alive.smartobjects": "0.2.0",
+        "com.alive.perception": "0.2.0",
+        "com.alive.spatialquery": "0.2.0",
+        "com.alive.goap": "0.2.0",
+        "com.alive.unity": "0.2.0",
+        "com.alive.unity.navigation": "0.2.0",
+        "com.alive.simulation": "0.2.0",
+        "com.alive.llm": "0.2.0",
+        "com.alive.llm.openai": "0.2.0",
+        "com.alive.editor.graph": "0.2.0"
       }
     },
     "com.alive.unity.navigation": {
@@ -204,11 +215,11 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0",
-        "com.alive.intents": "0.1.0",
-        "com.alive.navigation": "0.1.0",
-        "com.alive.spatialquery": "0.1.0",
-        "com.alive.unity": "0.1.0",
+        "com.alive.core": "0.2.0",
+        "com.alive.intents": "0.2.0",
+        "com.alive.navigation": "0.2.0",
+        "com.alive.spatialquery": "0.2.0",
+        "com.alive.unity": "0.2.0",
         "com.unity.ai.navigation": "2.0.16"
       }
     },
@@ -217,7 +228,7 @@
       "depth": 0,
       "source": "local",
       "dependencies": {
-        "com.alive.core": "0.1.0"
+        "com.alive.core": "0.2.0"
       }
     },
     "com.cysharp.memorypack": {

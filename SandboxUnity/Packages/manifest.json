@@ -17,6 +17,7 @@
     "com.alive.spatialquery": "file:../../packages/com.alive.spatialquery",
     "com.alive.goap": "file:../../packages/com.alive.goap",
     "com.alive.navigation": "file:../../packages/com.alive.navigation",
+    "com.alive.simulation": "file:../../packages/com.alive.simulation",
     "com.alive.unity": "file:../../packages/com.alive.unity",
     "com.alive.editor.graph": "file:../../packages/com.alive.editor.graph",
     "com.alive.unity.authoring": "file:../../packages/com.alive.unity.authoring",

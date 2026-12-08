@@ -1,6 +1,6 @@
 {
   "name": "com.alive.serialization.memorypack",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Serialization (MemoryPack)",
   "description": "Fast binary runtime snapshot serialization powered by MemoryPack.",
   "unity": "2022.3",
@@ -13,7 +13,7 @@
     "snapshot"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0",
+    "com.alive.core": "0.2.0",
     "com.cysharp.memorypack": "1.22.0"
   },
   "license": "MIT",

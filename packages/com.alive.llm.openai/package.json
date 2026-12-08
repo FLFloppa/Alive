@@ -1,6 +1,6 @@
 {
   "name": "com.alive.llm.openai",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive LLM (OpenAI-Compatible)",
   "description": "HTTP client for OpenAI-compatible APIs (OpenAI, Ollama, llama.cpp, LM Studio, OpenRouter, vLLM) with tool calling.",
   "unity": "2022.3",
@@ -14,8 +14,8 @@
     "tools"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0",
-    "com.alive.llm": "0.1.0",
+    "com.alive.core": "0.2.0",
+    "com.alive.llm": "0.2.0",
     "com.unity.nuget.newtonsoft-json": "3.2.1"
   },
   "license": "MIT",

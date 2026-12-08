@@ -1,6 +1,6 @@
 {
   "name": "com.alive.serialization.json",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Serialization (JSON)",
   "description": "Human-readable JSON blueprint and runtime snapshot serialization using Newtonsoft.Json.",
   "unity": "2022.3",
@@ -12,7 +12,7 @@
     "newtonsoft"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0",
+    "com.alive.core": "0.2.0",
     "com.unity.nuget.newtonsoft-json": "3.2.1"
   },
   "license": "MIT",

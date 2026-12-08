@@ -18,6 +18,7 @@ namespace Alive.Core
         object? GetBoxedValueOrNull();
         bool TrySetBoxedValue(object? value);
         void Clear();
+        void CopyTo(KnowledgeScope targetScope);
     }
 
     internal sealed class FactSlot<T> : IFactSlotView, IDisposable
@@ -129,6 +130,24 @@ namespace Alive.Core
             }
 
             return false;
+        }
+
+        public void CopyTo(KnowledgeScope targetScope)
+        {
+            if (targetScope == null)
+            {
+                throw new ArgumentNullException(nameof(targetScope));
+            }
+
+            var writer = targetScope.BindWrite(_key, ScopeLookup.LocalOnly);
+            if (_hasValue)
+            {
+                writer.Set(in _value);
+            }
+            else
+            {
+                writer.Clear();
+            }
         }
 
         public void Dispose()

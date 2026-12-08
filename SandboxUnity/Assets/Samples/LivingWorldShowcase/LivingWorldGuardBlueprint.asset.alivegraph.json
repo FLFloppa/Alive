@@ -1,0 +1,95 @@
+{
+    "version": 2,
+    "pan": {
+        "x": 4.731183052062988,
+        "y": 4.731183052062988
+    },
+    "zoom": 0.7347670197486877,
+    "snapToGrid": true,
+    "showMinimap": true,
+    "nodes": [
+        {
+            "nodeKey": "root/combat_hfsm#0",
+            "position": {
+                "x": 444.0,
+                "y": 48.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/investigate_rumor_seq#1/sync_intruder_belief#0",
+            "position": {
+                "x": 840.0,
+                "y": 146.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/investigate_rumor_seq#1/gossip_to_squad#1",
+            "position": {
+                "x": 840.0,
+                "y": 244.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/investigate_rumor_seq#1/search_area#2",
+            "position": {
+                "x": 840.0,
+                "y": 342.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/investigate_rumor_seq#1",
+            "position": {
+                "x": 444.0,
+                "y": 244.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/rest_at_post#2",
+            "position": {
+                "x": 444.0,
+                "y": 440.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/patrol_step#3",
+            "position": {
+                "x": 444.0,
+                "y": 538.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root",
+            "position": {
+                "x": 48.0,
+                "y": 317.5
+            },
+            "note": "",
+            "collapsed": false
+        }
+    ],
+    "cameras": [
+        {
+            "scopeKey": "root",
+            "pan": {
+                "x": 4.731183052062988,
+                "y": 4.731183052062988
+            },
+            "zoom": 0.7347670197486877
+        }
+    ],
+    "groups": []
+}

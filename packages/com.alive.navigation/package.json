@@ -1,6 +1,6 @@
 {
   "name": "com.alive.navigation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Navigation",
   "description": "Multi-domain 3D, 2D, and 6-DOF navigation graph, budgeted A* planner, smart traversal links, and local avoidance.",
   "unity": "2022.3",
@@ -15,8 +15,8 @@
     "traversal-links"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0",
-    "com.alive.intents": "0.1.0"
+    "com.alive.core": "0.2.0",
+    "com.alive.intents": "0.2.0"
   },
   "license": "MIT",
   "author": {

@@ -1,6 +1,6 @@
 {
   "name": "com.alive.goap",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive GOAP",
   "description": "Goal-Oriented Action Planning using compact bitmask A* search (sync, time-sliced, or background async) with nested Alive activities.",
   "unity": "2022.3",
@@ -12,7 +12,7 @@
     "astar"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {

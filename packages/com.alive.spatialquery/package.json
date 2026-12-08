@@ -1,6 +1,6 @@
 {
   "name": "com.alive.spatialquery",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Spatial Query (EQS)",
   "description": "Time-sliced spatial query pipeline (generators, filters, and scorers) for tactical positioning and cover selection.",
   "unity": "2022.3",
@@ -14,7 +14,7 @@
     "query"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {

@@ -535,4 +535,43 @@ namespace Alive.Unity.Authoring.Editor
             Debug.Log($"[Alive] Created Sample GOAP Blueprint ({assetPath}) — try toggling world atoms in the Live A* Plan Simulator!");
         }
     }
+
+    /// <summary>
+    /// Applies What-If Live Scrubber weight and inertia overrides directly back to UtilitySelectorNodeModel.
+    /// Auto-discovered via TypeCache by AliveGraphContributionRegistry.
+    /// </summary>
+    public sealed class UtilityWhatIfParameterApplier : IAliveWhatIfParameterApplier
+    {
+        public bool CanApply(ActivityNodeModel model) => model is UtilitySelectorNodeModel;
+
+        public bool TryApplyParameters(
+            ActivityNodeModel model,
+            IReadOnlyDictionary<string, float> parameterOverrides,
+            out string summary)
+        {
+            summary = string.Empty;
+            if (!(model is UtilitySelectorNodeModel util)) return false;
+
+            int updated = 0;
+            for (int i = 0; i < util.Options.Count; i++)
+            {
+                var opt = util.Options[i];
+                if (parameterOverrides.TryGetValue("weight:" + opt.optionId, out float newWeight))
+                {
+                    opt.weight = newWeight;
+                    updated++;
+                }
+
+                if (parameterOverrides.TryGetValue("inertia:" + opt.optionId, out float newInertia))
+                {
+                    opt.inertiaBonus = newInertia;
+                    updated++;
+                }
+            }
+
+            if (updated == 0) return false;
+            summary = $"Updated {updated} Utility parameter(s) on '{util.NodeId}'.";
+            return true;
+        }
+    }
 }

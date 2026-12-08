@@ -1,6 +1,6 @@
 {
   "name": "com.alive.unity",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Unity",
   "description": "Unity integration for Alive: agent host, AI-LOD scheduler, ScriptableObject blueprints, Key Libraries, Live Debugger, Visual Logger, and Project Validator.",
   "unity": "2022.3",
@@ -13,9 +13,9 @@
     "gizmos"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0",
-    "com.alive.composition": "0.1.0",
-    "com.alive.scheduling": "0.1.0"
+    "com.alive.core": "0.2.0",
+    "com.alive.composition": "0.2.0",
+    "com.alive.scheduling": "0.2.0"
   },
   "license": "MIT",
   "author": {

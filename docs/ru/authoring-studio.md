@@ -98,3 +98,7 @@ if (report.HasErrors)
     throw new System.Exception($"Alive validation failed with {report.ErrorCount} error(s).");
 }
 ```
+
+---
+
+**Далее:** [Инструменты живого ИИ (`v0.2.0`)](living-ai-toolkit.md) · [Мультидоменная и 6-DOF навигация](navigation.md) · [Расширение Alive](extending.md)

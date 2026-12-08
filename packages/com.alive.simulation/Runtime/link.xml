@@ -1,0 +1,3 @@
+<linker>
+  <assembly fullname="Alive.Simulation" preserve="all" />
+</linker>

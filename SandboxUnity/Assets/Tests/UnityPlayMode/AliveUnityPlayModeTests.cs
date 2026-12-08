@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using Alive.Core;
 using Alive.Navigation;
+using Alive.Perception;
 using Alive.Unity;
 using Alive.Unity.Authoring;
 using Alive.Unity.Navigation;
@@ -272,6 +273,53 @@ namespace Alive.Unity.Tests.PlayMode
             double avgFrameMs = sw.Elapsed.TotalMilliseconds / measuredFrames;
             UnityEngine.Debug.Log($"[Alive.PlayModeScale] 100 agents × {measuredFrames} frames: avg frame time = {avgFrameMs:F2} ms");
             Assert.Less(avgFrameMs, 50.0, "100 scheduled agents must stay responsive well within frame budget.");
+        }
+
+        [UnityTest]
+        public IEnumerator BeliefPropagationHub_SpreadsRumorAndRefutationBetweenSceneAgents_InPlayMode()
+        {
+            var hubGo = new GameObject("PlayTest_BeliefHub");
+            _created.Add(hubGo);
+            var hubComp = hubGo.AddComponent<AliveBeliefHubComponent>();
+
+            var guardAGo = new GameObject("PlayTest_GuardA");
+            guardAGo.transform.position = new Vector3(0f, 0f, 0f);
+            _created.Add(guardAGo);
+            var beliefA = guardAGo.AddComponent<AliveBeliefAgentComponent>();
+            beliefA.beliefHub = hubComp;
+            beliefA.faction = "guards";
+            beliefA.hopDecayPenalty = 0.25f;
+
+            var guardBGo = new GameObject("PlayTest_GuardB");
+            guardBGo.transform.position = new Vector3(4f, 0f, 0f);
+            _created.Add(guardBGo);
+            var beliefB = guardBGo.AddComponent<AliveBeliefAgentComponent>();
+            beliefB.beliefHub = hubComp;
+            beliefB.faction = "guards";
+            beliefB.hopDecayPenalty = 0.25f;
+
+            yield return null;
+
+            beliefA.EnsureRegistered();
+            beliefB.EnsureRegistered();
+
+            var intruderKey = new FactKey<Vector3>("test.playmode.intruder_pos");
+            double t0 = Time.timeAsDouble;
+            beliefA.Store.Observe(intruderKey, new Vector3(10f, 0f, 5f), confidence: 1.0f, nowSeconds: t0);
+
+            int sent = hubComp.Hub.PropagateFrom(beliefA.Store.OwnerId, nowSeconds: t0 + 0.1, radius: 10f, confidenceRetention: 0.75f, maxHops: 2);
+            Assert.GreaterOrEqual(sent, 1, "Guard A should gossip the sighting to nearby Guard B.");
+            Assert.IsTrue(beliefB.Store.TryGet(intruderKey, out var heard), "Guard B must hold the relayed belief.");
+            Assert.AreEqual(1, heard.Hops);
+            Assert.Less(heard.Confidence, 0.99f, "Relayed belief confidence must decay by hop penalty.");
+            Assert.IsFalse(heard.IsRefuted);
+
+            // Guard B investigates the site and refutes the false rumor at t0 + 1.0
+            beliefB.Store.Refute(intruderKey, t0 + 1.0);
+            int refuted = hubComp.Hub.PropagateFrom(beliefB.Store.OwnerId, nowSeconds: t0 + 1.1, radius: 10f, confidenceRetention: 0.75f, maxHops: 2);
+            Assert.GreaterOrEqual(refuted, 1);
+            Assert.IsTrue(beliefA.Store.TryGet(intruderKey, out var afterRefute));
+            Assert.IsTrue(afterRefute.IsRefuted, "Refutation tombstone should propagate back to Guard A.");
         }
     }
 }

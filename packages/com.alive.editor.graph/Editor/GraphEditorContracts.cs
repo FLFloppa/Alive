@@ -102,6 +102,27 @@ namespace Alive.Editor.Graph
         void Open(ActivityNodeModel node);
     }
 
+    /// <summary>
+    /// Extensible seam allowing Graph Studio's What-If Live Scrubber to write tuned parameter overrides
+    /// (such as Utility Option weights or inertia) back into any authoring ActivityNodeModel without
+    /// coupling Alive.Editor.Graph to specific paradigm authoring assemblies.
+    /// </summary>
+    public interface IAliveWhatIfParameterApplier
+    {
+        bool CanApply(ActivityNodeModel model);
+        bool TryApplyParameters(ActivityNodeModel model, IReadOnlyDictionary<string, float> parameterOverrides, out string summary);
+    }
+
+    /// <summary>
+    /// Decoupled editor bridge connecting Graph Studio's Ctrl+K / Prompt toolbar trigger
+    /// to the Natural Language -> Native Blueprint Compiler without adding LLM dependencies
+    /// to Alive.Editor.Graph.
+    /// </summary>
+    public static class AlivePromptCompilerBridge
+    {
+        public static Action<AliveBlueprintAsset?, Action<ActivityNodeModel, string>>? OpenPromptCompilerHandler { get; set; }
+    }
+
     internal sealed class SubBlueprintExternalPortal : IAliveExternalAssetPortal
     {
         public bool CanHandle(ActivityNodeModel node) => node is SubBlueprintNodeModel sub && sub.SubBlueprint != null;
@@ -128,6 +149,7 @@ namespace Alive.Editor.Graph
         private static readonly List<IAliveNodeSummaryProvider> SummaryProviders = new List<IAliveNodeSummaryProvider>();
         private static readonly List<IAliveBlueprintTemplate> Templates = new List<IAliveBlueprintTemplate>();
         private static readonly List<IAliveExternalAssetPortal> ExternalPortals = new List<IAliveExternalAssetPortal>();
+        private static readonly List<IAliveWhatIfParameterApplier> WhatIfAppliers = new List<IAliveWhatIfParameterApplier>();
         private static readonly ReflectionGraphPortAdapter FallbackPortAdapter = new ReflectionGraphPortAdapter();
 
         private static void EnsureInitialized()
@@ -214,6 +236,50 @@ namespace Alive.Editor.Graph
                 }
                 catch { }
             }
+
+            foreach (var t in TypeCache.GetTypesDerivedFrom<IAliveWhatIfParameterApplier>())
+            {
+                if (t.IsAbstract || t.IsInterface || t.IsGenericType || t.GetConstructor(Type.EmptyTypes) == null) continue;
+                try
+                {
+                    if (Activator.CreateInstance(t) is IAliveWhatIfParameterApplier applier)
+                    {
+                        WhatIfAppliers.Add(applier);
+                    }
+                }
+                catch { }
+            }
+        }
+
+        public static bool CanApplyWhatIfParameters(ActivityNodeModel model)
+        {
+            if (model == null) return false;
+            EnsureInitialized();
+            for (int i = 0; i < WhatIfAppliers.Count; i++)
+            {
+                if (WhatIfAppliers[i].CanApply(model)) return true;
+            }
+
+            return false;
+        }
+
+        public static bool TryApplyWhatIfParameters(
+            ActivityNodeModel model,
+            IReadOnlyDictionary<string, float> parameterOverrides,
+            out string summary)
+        {
+            summary = string.Empty;
+            if (model == null || parameterOverrides == null || parameterOverrides.Count == 0) return false;
+            EnsureInitialized();
+            for (int i = 0; i < WhatIfAppliers.Count; i++)
+            {
+                if (WhatIfAppliers[i].CanApply(model))
+                {
+                    return WhatIfAppliers[i].TryApplyParameters(model, parameterOverrides, out summary);
+                }
+            }
+
+            return false;
         }
 
         public static bool TryFindExternalPortal(ActivityNodeModel node, out IAliveExternalAssetPortal portal)

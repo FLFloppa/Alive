@@ -1,6 +1,6 @@
 {
   "name": "com.alive.unity.navigation",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Unity Navigation",
   "description": "Unity 6-DOF surface voxel, 3D air octree, 2D grid, NavMesh, auto-parkour link generators, and vision/hearing adapters.",
   "unity": "2022.3",
@@ -13,11 +13,11 @@
     "perception"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0",
-    "com.alive.intents": "0.1.0",
-    "com.alive.navigation": "0.1.0",
-    "com.alive.spatialquery": "0.1.0",
-    "com.alive.unity": "0.1.0",
+    "com.alive.core": "0.2.0",
+    "com.alive.intents": "0.2.0",
+    "com.alive.navigation": "0.2.0",
+    "com.alive.spatialquery": "0.2.0",
+    "com.alive.unity": "0.2.0",
     "com.unity.ai.navigation": "2.0.16"
   },
   "license": "MIT",

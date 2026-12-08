@@ -1,8 +1,10 @@
 #nullable enable
 using System;
 using Alive.Coordination;
+using Alive.Core;
 using Alive.Intents;
 using Alive.LLM;
+using Alive.Perception;
 using Alive.SmartObjects;
 using Alive.Unity;
 using Alive.Unity.Editor;
@@ -277,6 +279,44 @@ namespace Alive.Unity.Authoring.Editor
             go.AddComponent<AliveWorldSaveBridge>();
             Undo.RegisterCreatedObjectUndo(go, "Create Alive World Save Bridge");
             Selection.activeGameObject = go;
+        }
+
+        [MenuItem("GameObject/Alive/Belief Propagation Hub", false, 55)]
+        public static void CreateBeliefHub(MenuCommand cmd)
+        {
+            var go = new GameObject("AliveBeliefHub");
+            GameObjectUtility.SetParentAndAlign(go, cmd.context as GameObject);
+            go.AddComponent<AliveBeliefHubComponent>();
+            Undo.RegisterCreatedObjectUndo(go, "Create Alive Belief Propagation Hub");
+            Selection.activeGameObject = go;
+        }
+    }
+
+    public sealed class BeliefStoreAutoFixer : IAliveCapabilityAutoFixer
+    {
+        public Type CapabilityType => typeof(BeliefStore);
+        public string FriendlyTitle => "Missing Belief Store";
+        public string GuidanceMessage => "Belief nodes require AliveBeliefAgentComponent on this agent (and an AliveBeliefHubComponent in the scene for gossip propagation).";
+        public string FixButtonLabel => "Fix Automatically: Add AliveBeliefAgentComponent";
+
+        public void ApplyFix(AliveAgentHost host)
+        {
+            if (host.GetComponent<AliveBeliefAgentComponent>() == null)
+            {
+                Undo.AddComponent<AliveBeliefAgentComponent>(host.gameObject);
+            }
+        }
+    }
+
+    public sealed class BeliefTraceFormatter : IAliveTraceFormatter
+    {
+        public bool CanFormat(ITracePayload payload) => payload is BeliefTracePayload;
+
+        public string Format(ITracePayload payload)
+        {
+            var b = (BeliefTracePayload)payload;
+            string tag = b.IsRefuted ? "REFUTE" : (b.Hops > 0 ? $"GOSSIP h{b.Hops}" : b.Source.ToUpperInvariant());
+            return $"[{tag}] {b.Summary} (conf {b.Confidence:0.00})";
         }
     }
 }

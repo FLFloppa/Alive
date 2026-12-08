@@ -215,7 +215,7 @@ namespace Alive.FSM
             }
         }
 
-        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, ISnapshotable, IDiagnosticInspectable
+        private sealed class Instance : ActivityInstanceBase, IActivityHierarchy, ISnapshotable, IDiagnosticInspectable, IDecisionExplainer
         {
             private readonly int _initialIndex;
             private readonly BoundState[] _states;
@@ -417,6 +417,91 @@ namespace Alive.FSM
                     writer.WriteField("LastToState", _lastToState.Value);
                     writer.WriteField("LastWasAnyState", _lastWasAnyState ? "true" : "false");
                 }
+            }
+
+            public void ExplainWhyNot(NodePath targetPath, in ExplainContext context, List<WhyNotReason> reasons)
+            {
+                int targetStateIdx = -1;
+                for (int i = 0; i < _states.Length; i++)
+                {
+                    if (_states[i].Activity.Path.IsAncestorOrEqualOf(targetPath))
+                    {
+                        targetStateIdx = i;
+                        break;
+                    }
+                }
+
+                if (targetStateIdx < 0 || targetStateIdx == _currentIndex)
+                {
+                    return;
+                }
+
+                string targetName = _states[targetStateIdx].Id.Value;
+                string currentName = _currentIndex >= 0 ? _states[_currentIndex].Id.Value : "<none>";
+
+                if (_pendingTargetIndex == targetStateIdx)
+                {
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.MinCommitLock,
+                        $"Transitioning to '{targetName}' — waiting for '{currentName}' to finish Stopping",
+                        $"SoftStop transition from '{currentName}' to '{targetName}' is already pending."));
+                    return;
+                }
+
+                int matchingTransitions = 0;
+
+                if (_currentIndex >= 0)
+                {
+                    var stateTrs = _stateTransitions[_currentIndex];
+                    for (int i = 0; i < stateTrs.Length; i++)
+                    {
+                        if (stateTrs[i].ToIndex == targetStateIdx)
+                        {
+                            matchingTransitions++;
+                            AddTransitionNotFiredReason(in stateTrs[i], currentName, targetName, in context, reasons);
+                        }
+                    }
+                }
+
+                for (int i = 0; i < _anyStateTransitions.Length; i++)
+                {
+                    if (_anyStateTransitions[i].ToIndex == targetStateIdx)
+                    {
+                        matchingTransitions++;
+                        AddTransitionNotFiredReason(in _anyStateTransitions[i], "AnyState", targetName, in context, reasons);
+                    }
+                }
+
+                if (matchingTransitions == 0)
+                {
+                    reasons.Add(new WhyNotReason(
+                        Path,
+                        WhyNotCategory.StateNotActive,
+                        $"Active state is '{currentName}', no direct transition to '{targetName}'",
+                        $"FSM '{Path.LocalId}' is currently in '{currentName}' and has no outgoing or AnyState transition targeting '{targetName}'.",
+                        suggestedFix: $"Add a transition from '{currentName}' (or AnyState) to '{targetName}'."));
+                }
+            }
+
+            private void AddTransitionNotFiredReason(
+                in BoundTransition tr,
+                string fromLabel,
+                string toLabel,
+                in ExplainContext context,
+                List<WhyNotReason> reasons)
+            {
+                string detail = tr.Trigger is ITransitionTriggerExplainer explainer
+                    ? explainer.DescribeNotTriggered(in context, _currentStateCompleted, _currentStateOutcome)
+                    : $"Trigger '{tr.Description}' has not fired.";
+                string? factId = tr.Trigger is ITransitionTriggerExplainer factExplainer ? factExplainer.RelatedFactId : null;
+
+                reasons.Add(new WhyNotReason(
+                    Path,
+                    WhyNotCategory.TransitionNotTriggered,
+                    $"Transition {fromLabel} -> {toLabel} ({tr.Description}) did not fire",
+                    detail,
+                    relatedFactId: factId));
             }
 
             private ActivityStatus EnterState(int index, in TickContext tick)

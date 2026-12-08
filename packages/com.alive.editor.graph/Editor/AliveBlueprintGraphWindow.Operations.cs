@@ -26,6 +26,13 @@ namespace Alive.Editor.Graph
                 return;
             }
 
+            if (evt.keyCode == KeyCode.K)
+            {
+                OpenPromptCompiler();
+                evt.StopPropagation();
+                return;
+            }
+
             // Don't hijack Ctrl+C / Ctrl+V while editing text inside an Inspector input field
             var focused = rootVisualElement.focusController?.focusedElement;
             if (focused is TextInputBaseField<string> || (focused is VisualElement ve && ve.GetFirstAncestorOfType<TextInputBaseField<string>>() != null))
@@ -65,6 +72,38 @@ namespace Alive.Editor.Graph
             if (_selectedModel == null) return;
             CopySelectedNode();
             PasteCopiedNode();
+        }
+
+        private void OpenPromptCompiler()
+        {
+            if (AlivePromptCompilerBridge.OpenPromptCompilerHandler == null)
+            {
+                EditorApplication.ExecuteMenuItem("Tools/Alive/Prompt Compiler");
+                return;
+            }
+
+            AlivePromptCompilerBridge.OpenPromptCompilerHandler(_asset, (newRoot, summary) =>
+            {
+                if (_asset == null)
+                {
+                    CreateNewBlueprintAsset();
+                }
+
+                if (_asset == null || newRoot == null) return;
+
+                Undo.RecordObject(_asset, "Compile Blueprint from Prompt");
+                _asset.RootNode = newRoot;
+                _asset.InvalidateCompiledCache();
+                EditorUtility.SetDirty(_asset);
+                _serializedAsset = new SerializedObject(_asset);
+                _breadcrumbs.Clear();
+                _breadcrumbs.Add(new BreadcrumbFrame(_asset.name, newRoot, "root"));
+                _selectedModel = newRoot;
+                _selectedLayoutKey = "root";
+                RebuildActiveScope();
+                RunAutoLayout();
+                SetStatus($"✦ Prompt compiled: {summary}", isError: false);
+            });
         }
 
         private static VisualElement MakeToolbarSep()
@@ -313,7 +352,7 @@ namespace Alive.Editor.Graph
                 _win._selectedModel = model;
                 _win._selectedLayoutKey = layoutKey;
                 _win._customInspectorBuilder = customInspectorBuilder;
-                if (model != null && _win._showLiveTab && !Application.isPlaying)
+                if (model != null && _win._showLiveTab)
                 {
                     _win.SwitchSidebarTab(showLive: false);
                 }

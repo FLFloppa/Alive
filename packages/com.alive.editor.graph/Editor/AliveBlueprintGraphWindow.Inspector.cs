@@ -392,6 +392,9 @@ namespace Alive.Editor.Graph
 
             _inspectorContainer.Add(headerCard);
 
+            // Live Play Mode "Why Not?" diagnostics + What-If Live Scrubber
+            AppendWhyNotAndWhatIfSection(_inspectorContainer);
+
             if (!string.IsNullOrEmpty(_selectedLayoutKey))
             {
                 string existingNote = _layout.Find(_selectedLayoutKey!)?.note ?? string.Empty;

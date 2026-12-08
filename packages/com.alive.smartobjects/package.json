@@ -1,6 +1,6 @@
 {
   "name": "com.alive.smartobjects",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "displayName": "Alive Smart Objects",
   "description": "Interactive world objects with tag matching, reservation leases, and dynamically mounted interaction behaviors.",
   "unity": "2022.3",
@@ -13,7 +13,7 @@
     "world"
   ],
   "dependencies": {
-    "com.alive.core": "0.1.0"
+    "com.alive.core": "0.2.0"
   },
   "license": "MIT",
   "author": {
