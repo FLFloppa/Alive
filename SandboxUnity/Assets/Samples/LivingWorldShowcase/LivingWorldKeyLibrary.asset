@@ -44,3 +44,21 @@ MonoBehaviour:
     description: 
     keyTypeId: fact:bool
     persistence: 0
+  - stableId: lw.rumor_pos
+    displayName: Rumored Intruder Pos
+    group: Beliefs
+    description: 
+    keyTypeId: fact:unity.vector3
+    persistence: 0
+  - stableId: lw.patrol_pos
+    displayName: Patrol Waypoint
+    group: Navigation
+    description: 
+    keyTypeId: fact:unity.vector3
+    persistence: 0
+  - stableId: lw.target_dist
+    displayName: Intruder Distance
+    group: Perception
+    description: 
+    keyTypeId: fact:float
+    persistence: 0

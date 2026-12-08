@@ -8,180 +8,6 @@ using UnityEngine;
 
 namespace Alive.Unity.Authoring
 {
-    /// <summary>
-    /// Scene-scoped epistemic propagation hub connecting nearby or same-faction agents
-    /// so subjective beliefs and on-site refutations spread naturally instead of via hive-mind telepathy.
-    /// Draws live 3D gossip and refutation arcs in the Scene View.
-    /// </summary>
-    public sealed class AliveBeliefHubComponent : MonoBehaviour, IAliveCapabilityContributor
-    {
-        [SerializeField] private bool drawGossipArcs = true;
-        [SerializeField] private float arcLifetimeSeconds = 2.8f;
-
-        private struct VisualArc
-        {
-            public Vector3 From;
-            public Vector3 To;
-            public float Confidence;
-            public bool IsRefutation;
-            public double ExpiresAt;
-        }
-
-        private readonly BeliefPropagationHub _hub = new BeliefPropagationHub();
-        private readonly List<VisualArc> _recentArcs = new List<VisualArc>(32);
-
-        public BeliefPropagationHub Hub => _hub;
-
-        private void OnEnable()
-        {
-            _hub.BeliefPropagated += OnBeliefPropagated;
-        }
-
-        private void OnDisable()
-        {
-            _hub.BeliefPropagated -= OnBeliefPropagated;
-        }
-
-        private void OnBeliefPropagated(BeliefPropagationEvent evt)
-        {
-            if (!drawGossipArcs) return;
-            if (!_hub.TryGetPosition(evt.SenderId, out var pA) || !_hub.TryGetPosition(evt.RecipientId, out var pB))
-            {
-                return;
-            }
-
-            if (_recentArcs.Count >= 64) _recentArcs.RemoveAt(0);
-            _recentArcs.Add(new VisualArc
-            {
-                From = new Vector3(pA.X, pA.Y + 1.45f, pA.Z),
-                To = new Vector3(pB.X, pB.Y + 1.45f, pB.Z),
-                Confidence = evt.TransferredConfidence,
-                IsRefutation = evt.IsRefutation,
-                ExpiresAt = Time.timeAsDouble + Mathf.Max(0.4f, arcLifetimeSeconds)
-            });
-        }
-
-        public void ContributeCapabilities(AgentBuildOptions options)
-        {
-            options.WithCapability<BeliefPropagationHub>(_hub);
-        }
-
-        private void OnDrawGizmos()
-        {
-            if (!drawGossipArcs || _recentArcs.Count == 0) return;
-
-            double now = Application.isPlaying ? Time.timeAsDouble : 0.0;
-            for (int i = _recentArcs.Count - 1; i >= 0; i--)
-            {
-                var arc = _recentArcs[i];
-                if (Application.isPlaying && now > arc.ExpiresAt)
-                {
-                    _recentArcs.RemoveAt(i);
-                    continue;
-                }
-
-                float alpha = Application.isPlaying
-                    ? Mathf.Clamp01((float)((arc.ExpiresAt - now) / Mathf.Max(0.2f, arcLifetimeSeconds)))
-                    : 0.9f;
-
-                Gizmos.color = arc.IsRefutation
-                    ? new Color(1.0f, 0.24f, 0.36f, alpha)
-                    : new Color(0.28f, 0.88f, 0.96f, alpha);
-
-                Vector3 mid = (arc.From + arc.To) * 0.5f + Vector3.up * Mathf.Clamp(Vector3.Distance(arc.From, arc.To) * 0.18f, 0.6f, 2.8f);
-                const int steps = 12;
-                Vector3 prev = arc.From;
-                for (int s = 1; s <= steps; s++)
-                {
-                    float t = s / (float)steps;
-                    float omt = 1f - t;
-                    Vector3 pt = omt * omt * arc.From + 2f * omt * t * mid + t * t * arc.To;
-                    Gizmos.DrawLine(prev, pt);
-                    prev = pt;
-                }
-
-                Gizmos.DrawSphere(arc.To, 0.14f);
-            }
-        }
-    }
-
-    /// <summary>
-    /// Per-agent subjective belief store component. Registers with the scene's <see cref="AliveBeliefHubComponent"/>,
-    /// decays confidence over time, and contributes <see cref="BeliefStore"/> and <see cref="BeliefPropagationHub"/>.
-    /// </summary>
-    public sealed class AliveBeliefAgentComponent : MonoBehaviour, IAliveCapabilityContributor
-    {
-        public AliveBeliefHubComponent? beliefHub = null;
-        public string faction = "guards";
-        [Min(0f)] public float decayPerSecond = 0.035f;
-        [Min(1f)] public float maxBeliefAgeSeconds = 25f;
-        [Range(0f, 1f)] public float hopDecayPenalty = 0.25f;
-
-        private BeliefStore? _store;
-        private AliveBeliefHubComponent? _registeredHub;
-        private AgentId _registeredAgentId;
-
-        public BeliefStore Store => _store ??= CreateStore();
-
-        private BeliefStore CreateStore()
-        {
-            var host = GetComponent<AliveAgentHost>();
-            var id = host != null ? host.DisplayAgentId : new AgentId(name);
-            return new BeliefStore(
-                id,
-                new LinearBeliefDecayPolicy(decayPerSecond, 0.05f, maxBeliefAgeSeconds, hopDecayPenalty));
-        }
-
-        private void OnEnable() => EnsureRegistered();
-
-        private void OnDisable()
-        {
-            if (_registeredHub != null && _registeredAgentId.IsValid)
-            {
-                _registeredHub.Hub.Unregister(_registeredAgentId);
-                _registeredHub = null;
-            }
-        }
-
-        private void Update()
-        {
-            if (_store != null)
-            {
-                _store.AdvanceDecay(Time.timeAsDouble);
-            }
-        }
-
-        public void EnsureRegistered()
-        {
-            var hubComp = beliefHub != null ? beliefHub : FindAnyObjectByType<AliveBeliefHubComponent>();
-            if (hubComp == null) return;
-
-            var store = Store;
-            _registeredAgentId = store.OwnerId;
-            _registeredHub = hubComp;
-            hubComp.Hub.Register(
-                store.OwnerId,
-                store,
-                () =>
-                {
-                    var p = transform.position;
-                    return (p.x, p.y, p.z);
-                },
-                faction);
-        }
-
-        public void ContributeCapabilities(AgentBuildOptions options)
-        {
-            EnsureRegistered();
-            options.WithCapability<BeliefStore>(Store);
-            var hubComp = beliefHub != null ? beliefHub : FindAnyObjectByType<AliveBeliefHubComponent>();
-            if (hubComp != null)
-            {
-                options.WithCapability<BeliefPropagationHub>(hubComp.Hub);
-            }
-        }
-    }
-
     // ==================== BELIEF AUTHORING NODES & CONDITIONS ====================
 
     [Serializable]
@@ -284,6 +110,7 @@ namespace Alive.Unity.Authoring
             public FactWriter<float> ConfOut;
             public bool HasActiveOut;
             public FactWriter<bool> ActiveOut;
+            public bool HadBelief;
         }
 
         protected override State OnBind(IBindContext context)
@@ -314,17 +141,21 @@ namespace Alive.Unity.Authoring
 
         protected override ActivityStatus OnTick(ref State state, NodePath path, in TickContext tick)
         {
-            bool active = false;
-            float conf = 0f;
-            if (state.Store != null && state.Store.TryGet(state.Key, out var belief) && !belief.IsRefuted && belief.Confidence >= minActiveConfidence)
+            if (state.Store != null && state.Store.TryGet(state.Key, out var belief))
             {
-                active = true;
-                conf = belief.Confidence;
-                if (state.HasPosOut) state.PosOut.Set(belief.Value);
+                state.HadBelief = true;
+                bool active = !belief.IsRefuted && belief.Confidence >= minActiveConfidence;
+                float conf = active ? belief.Confidence : 0f;
+                if (active && state.HasPosOut) state.PosOut.Set(belief.Value);
+                if (state.HasConfOut) state.ConfOut.Set(conf);
+                if (state.HasActiveOut) state.ActiveOut.Set(active);
             }
-
-            if (state.HasConfOut) state.ConfOut.Set(conf);
-            if (state.HasActiveOut) state.ActiveOut.Set(active);
+            else if (state.HadBelief)
+            {
+                state.HadBelief = false;
+                if (state.HasConfOut) state.ConfOut.Set(0f);
+                if (state.HasActiveOut) state.ActiveOut.Set(false);
+            }
 
             return continuous ? ActivityStatus.Running : ActivityStatus.Succeeded();
         }

@@ -7,11 +7,14 @@ using System.Reflection;
 using Alive.Coordination;
 using Alive.Core;
 using Alive.Editor.Graph;
+using Alive.Intents;
+using Alive.Navigation;
 using Alive.Perception;
 using Alive.Simulation;
 using Alive.SmartObjects;
 using Alive.Unity;
 using Alive.Unity.Editor;
+using Alive.Unity.Navigation;
 using UnityEditor;
 using UnityEditor.UIElements;
 using UnityEngine;
@@ -31,12 +34,166 @@ namespace Alive.Unity.Authoring.Editor
 
     internal sealed class BuiltInSimulationEnvironmentProvider : IAliveSimulationEnvironmentProvider
     {
+        private static readonly HeadlessFlatNavDomain SharedNavDomain = new HeadlessFlatNavDomain(halfExtent: 24, cellSize: 1.5f);
+
         public void ConfigureSimulationAgent(AgentBuildOptions options, AliveBlueprintAsset asset, int trialIndex)
         {
+            var body = new HeadlessVirtualBody();
+            var navWorld = new NavigationWorld();
+            navWorld.RegisterDomain(SharedNavDomain);
+
             options.WithCapability<ITokenPoolSet>(new TokenPoolSet());
             options.WithCapability<ISmartObjectRegistry>(new SmartObjectRegistry());
             options.WithCapability(new BeliefStore(options.AgentId));
             options.WithCapability(new BeliefPropagationHub());
+            options.WithCapability<IUnityTransformCapability>(body);
+            options.WithCapability<INavigationBodyCapability>(body);
+            options.WithCapability(new NavigationAgentProfile(radius: 0.4f, height: 1.8f, moveSpeed: 6.0f, surfacePolicy: AnySurfaceOrVolumePolicy.Instance));
+            options.WithCapability<INavigationWorld>(navWorld);
+            options.WithCapability<INavigationPlanner>(new BudgetedNavigationPlanner());
+            options.WithCapability<IPathfinderCapability>(DirectPathfinder.Instance);
+            options.ConfigureIntentArbitrator(b => b
+                .ChannelOrReplace(NavigationChannels.SurfaceMovement, new HighestPriorityPolicy<NavSurfaceMoveIntent>(), body)
+                .ChannelOrReplace(UnityNavigationChannels.Locomotion, new ExclusiveLeaseOrPriorityPolicy<UnityMoveIntent>(), body)
+                .ChannelOrReplace(UnityNavigationChannels.Steering, new ExclusiveLeaseOrPriorityPolicy<UnitySteeringIntent>(), body)
+                .ChannelOrReplace(UnityNavigationChannels.Look, new WeightedBlendPolicy<UnityLookIntent>(new UnityLookIntentBlender()), body));
+        }
+
+        private sealed class HeadlessVirtualBody :
+            IUnityTransformCapability,
+            INavigationBodyCapability,
+            IChannelActuator<NavSurfaceMoveIntent>,
+            IChannelActuator<UnityMoveIntent>,
+            IChannelActuator<UnitySteeringIntent>,
+            IChannelActuator<UnityLookIntent>
+        {
+            private Vector3 _pos = Vector3.zero;
+            private Vector3 _fwd = Vector3.forward;
+            private Vector3 _vel = Vector3.zero;
+
+            public Transform Transform => null!;
+            public Vector3 Position => _pos;
+            public Vector3 Forward => _fwd;
+            NavVec3 INavigationBodyCapability.Position => _pos.ToNav();
+            NavVec3 INavigationBodyCapability.SurfaceNormal => NavVec3.Up;
+            NavVec3 INavigationBodyCapability.Velocity => _vel.ToNav();
+
+            public void Apply(in NavSurfaceMoveIntent intent, in SimulationTime time)
+            {
+                if (intent.StopImmediately || intent.Speed <= 0.001f) { _vel = Vector3.zero; return; }
+                MoveToward(intent.TargetPosition.ToUnity(), intent.Speed, time.DeltaSeconds);
+            }
+
+            public void Apply(in UnityMoveIntent intent, in SimulationTime time)
+            {
+                if (intent.StopImmediately || intent.Speed <= 0.001f) { _vel = Vector3.zero; return; }
+                MoveToward(intent.Destination, intent.Speed, time.DeltaSeconds);
+            }
+
+            public void Apply(in UnitySteeringIntent intent, in SimulationTime time)
+            {
+                if (intent.StopImmediately || intent.Speed <= 0.001f) { _vel = Vector3.zero; return; }
+                float dt = Mathf.Max(0.001f, time.DeltaSeconds);
+                Vector3 dir = intent.DesiredDirection.sqrMagnitude > 1e-4f ? intent.DesiredDirection.normalized : _fwd;
+                _vel = dir * intent.Speed;
+                _pos += _vel * dt;
+                _fwd = dir;
+            }
+
+            public void Apply(in UnityLookIntent intent, in SimulationTime time)
+            {
+                Vector3 d = intent.WorldTarget - _pos;
+                d.y = 0f;
+                if (d.sqrMagnitude > 1e-4f) _fwd = d.normalized;
+            }
+
+            public void OnIdle(in SimulationTime time) => _vel = Vector3.zero;
+
+            private void MoveToward(Vector3 target, float speed, float deltaSeconds)
+            {
+                float dt = Mathf.Max(0.001f, deltaSeconds);
+                Vector3 delta = target - _pos;
+                float dist = delta.magnitude;
+                float step = Mathf.Max(0.5f, speed) * dt;
+                if (dist <= step || dist < 0.001f)
+                {
+                    _vel = dist > 0.001f ? delta / dt : Vector3.zero;
+                    _pos = target;
+                }
+                else
+                {
+                    Vector3 dir = delta / dist;
+                    _fwd = new Vector3(dir.x, 0f, dir.z).sqrMagnitude > 1e-4f ? new Vector3(dir.x, 0f, dir.z).normalized : _fwd;
+                    _vel = dir * speed;
+                    _pos += _vel * dt;
+                }
+            }
+        }
+
+        private sealed class HeadlessFlatNavDomain : INavigationDomain, IRouteSmootherDomain
+        {
+            private readonly int _halfCells;
+            private readonly int _stride;
+            private readonly float _cellSize;
+
+            public NavDomainId Id { get; } = new NavDomainId("sim.flat_plane");
+            public long TopologyVersion => 1;
+
+            public HeadlessFlatNavDomain(int halfExtent, float cellSize)
+            {
+                _cellSize = Mathf.Max(0.5f, cellSize);
+                _halfCells = Mathf.Max(4, Mathf.RoundToInt(halfExtent / _cellSize));
+                _stride = _halfCells * 2 + 1;
+            }
+
+            public bool TrySampleNearest(in NavVec3 position, in NavQueryContext query, float maxRadius, out NavNodeRef node, out NavPose snappedPose)
+            {
+                int gx = Mathf.Clamp(Mathf.RoundToInt(position.X / _cellSize), -_halfCells, _halfCells);
+                int gz = Mathf.Clamp(Mathf.RoundToInt(position.Z / _cellSize), -_halfCells, _halfCells);
+                int id = (gz + _halfCells) * _stride + (gx + _halfCells);
+                node = new NavNodeRef(Id, id);
+                snappedPose = new NavPose(new NavVec3(gx * _cellSize, 0f, gz * _cellSize), NavVec3.Up, clearance: 2.0f);
+                return true;
+            }
+
+            public bool TryGetNodePose(int localNodeId, out NavPose pose)
+            {
+                if (localNodeId < 0 || localNodeId >= _stride * _stride)
+                {
+                    pose = default;
+                    return false;
+                }
+
+                int gx = (localNodeId % _stride) - _halfCells;
+                int gz = (localNodeId / _stride) - _halfCells;
+                pose = new NavPose(new NavVec3(gx * _cellSize, 0f, gz * _cellSize), NavVec3.Up, clearance: 2.0f);
+                return true;
+            }
+
+            public void CollectNeighbors(int localNodeId, in NavQueryContext query, IList<NavEdge> output)
+            {
+                int ix = localNodeId % _stride;
+                int iz = localNodeId / _stride;
+                for (int dz = -1; dz <= 1; dz++)
+                {
+                    int nz = iz + dz;
+                    if (nz < 0 || nz >= _stride) continue;
+                    for (int dx = -1; dx <= 1; dx++)
+                    {
+                        if (dx == 0 && dz == 0) continue;
+                        int nx = ix + dx;
+                        if (nx < 0 || nx >= _stride) continue;
+                        float cost = (dx != 0 && dz != 0) ? _cellSize * 1.4142135f : _cellSize;
+                        output.Add(new NavEdge(new NavNodeRef(Id, nz * _stride + nx), cost));
+                    }
+                }
+            }
+
+            public float EstimateHeuristic(in NavPose from, in NavPose to, in NavQueryContext query)
+                => NavVec3.Distance(in from.Position, in to.Position);
+
+            public void InvalidateBounds(in NavBounds bounds) { }
+            public bool HasDirectLineOfTravel(in NavPose from, in NavPose to, in NavQueryContext query) => true;
         }
     }
 
@@ -69,6 +226,7 @@ namespace Alive.Unity.Authoring.Editor
         private ulong _seed = 1337UL;
 
         private readonly List<FactFuzzerEntry> _fuzzerEntries = new List<FactFuzzerEntry>();
+        private readonly List<string> _vector3FactIds = new List<string>();
         private SimulationReport? _lastReport;
 
         private ObjectField? _blueprintField;
@@ -310,6 +468,7 @@ namespace Alive.Unity.Authoring.Editor
         private void ScanBlueprintFacts()
         {
             _fuzzerEntries.Clear();
+            _vector3FactIds.Clear();
             var seen = new HashSet<string>(StringComparer.Ordinal);
 
             if (_blueprint != null && _blueprint.RootNode != null)
@@ -375,6 +534,17 @@ namespace Alive.Unity.Authoring.Editor
                         IsBool = true,
                         PeriodOrInterval = 2.5
                     });
+                }
+
+                return;
+            }
+
+            if (obj is Vector3FactRef vRef && vRef.IsAssigned)
+            {
+                string id = vRef.ToFactKey().Id;
+                if (seenFactIds.Add(id))
+                {
+                    _vector3FactIds.Add(id);
                 }
 
                 return;
@@ -524,6 +694,11 @@ namespace Alive.Unity.Authoring.Editor
                 {
                     fuzzers.Add(new RandomWalkFloatFactFuzzer(new FactKey<float>(e.FactId), e.MinValue, e.MaxValue));
                 }
+            }
+
+            for (int i = 0; i < _vector3FactIds.Count; i++)
+            {
+                fuzzers.Add(new Vector3FactSeedFuzzer(new FactKey<Vector3>(_vector3FactIds[i])));
             }
 
             var providers = DiscoverEnvironmentProviders();
@@ -787,6 +962,24 @@ namespace Alive.Unity.Authoring.Editor
             }
 
             return list;
+        }
+
+        private sealed class Vector3FactSeedFuzzer : ISimulationFuzzer
+        {
+            private readonly FactKey<Vector3> _key;
+
+            public Vector3FactSeedFuzzer(FactKey<Vector3> key) => _key = key;
+
+            public void InitializeTrial(int trialIndex, KnowledgeScope scope, ISignalBus signals, IRandomSource random)
+            {
+                float x = Mathf.Lerp(-5f, 5f, random.NextFloat());
+                float z = Mathf.Lerp(-5f, 5f, random.NextFloat());
+                scope.Set(_key, new Vector3(x, 0f, z));
+            }
+
+            public void OnStep(int trialIndex, in SimulationTime time, KnowledgeScope scope, ISignalBus signals, IRandomSource random)
+            {
+            }
         }
 
         private void SetStatus(string text, bool isError)

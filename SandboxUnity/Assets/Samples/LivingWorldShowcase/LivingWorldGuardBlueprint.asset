@@ -13,64 +13,158 @@ MonoBehaviour:
   m_Name: LivingWorldGuardBlueprint
   m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveBlueprintAsset
   rootNode:
-    rid: 2935744624271556738
+    rid: 2935744624271556873
   references:
     version: 2
     RefIds:
-    - rid: 2935744624271556738
+    - rid: 2935744624271556873
+      type: {class: ParallelNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: guard_living_brain
+        isMuted: 0
+        completionPolicy: 0
+        children:
+        - rid: 2935744624271556874
+        - rid: 2935744624271556875
+    - rid: 2935744624271556874
+      type: {class: ParallelNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: sensors_and_beliefs
+        isMuted: 0
+        completionPolicy: 0
+        children:
+        - rid: 2935744624271556876
+        - rid: 2935744624271556877
+        - rid: 2935744624271556878
+    - rid: 2935744624271556875
       type: {class: UtilitySelectorNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data:
         nodeId: guard_utility_brain
         isMuted: 0
         minThreshold: 0.001
         selectionPolicy:
-          rid: 2935744624271556739
+          rid: 2935744624271556879
         scoreModifiers: []
         options:
         - optionId: Combat Alert
           optionTags: []
           considerations:
-          - rid: 2935744624271556740
+          - rid: 2935744624271556880
           weight: 1.15
           inertiaBonus: 0.14
           minCommitSeconds: 0.75
           cooldownSeconds: 0
           activity:
-            rid: 2935744624271556741
+            rid: 2935744624271556881
         - optionId: Investigate Rumor
           optionTags: []
           considerations:
-          - rid: 2935744624271556742
+          - rid: 2935744624271556882
           weight: 1
           inertiaBonus: 0.12
           minCommitSeconds: 0.5
           cooldownSeconds: 0
           activity:
-            rid: 2935744624271556743
+            rid: 2935744624271556883
         - optionId: Rest at Post
           optionTags: []
           considerations:
-          - rid: 2935744624271556744
+          - rid: 2935744624271556884
           weight: 0.95
           inertiaBonus: 0.15
           minCommitSeconds: 1
           cooldownSeconds: 0
           activity:
-            rid: 2935744624271556745
+            rid: 2935744624271556885
         - optionId: Patrol Courtyard
           optionTags: []
           considerations:
-          - rid: 2935744624271556746
+          - rid: 2935744624271556886
           weight: 0.85
           inertiaBonus: 0.1
           minCommitSeconds: 0
           cooldownSeconds: 0
           activity:
-            rid: 2935744624271556747
-    - rid: 2935744624271556739
+            rid: 2935744624271556887
+    - rid: 2935744624271556876
+      type: {class: VisionSensorNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: guard_vision
+        isMuted: 0
+        viewRadius: 8.5
+        fovDegrees: 125
+        targetMask:
+          serializedVersion: 2
+          m_Bits: 4
+        occlusionMask:
+          serializedVersion: 2
+          m_Bits: 1
+        physicsProvider:
+          rid: 2935744624271556888
+        memoryRetentionSeconds: 0.25
+        hasTargetFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.has_target
+          cachedDisplayName: LivingWorld/Direct Visual Contact
+        targetPositionFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.intruder_pos
+          cachedDisplayName: LivingWorld/Suspected Intruder Pos
+        targetDistanceFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.target_dist
+          cachedDisplayName: LivingWorld/Intruder Distance
+        optionalThreatFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.threat_level
+          cachedDisplayName: LivingWorld/Threat Level
+    - rid: 2935744624271556877
+      type: {class: ObserveVector3BeliefNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: observe_intruder_belief
+        isMuted: 0
+        positionFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.intruder_pos
+          cachedDisplayName: LivingWorld/Suspected Intruder Pos
+        optionalGateFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.has_target
+          cachedDisplayName: LivingWorld/Direct Visual Contact
+        optionalConfidenceOutputFact:
+          library: {fileID: 0}
+          keyId: 
+          cachedDisplayName: 
+        confidence: 1
+        sourceKind: direct
+        continuous: 1
+    - rid: 2935744624271556878
+      type: {class: SyncVector3BeliefNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: sync_intruder_belief
+        isMuted: 0
+        beliefKey:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.intruder_pos
+          cachedDisplayName: LivingWorld/Suspected Intruder Pos
+        outputPositionFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.rumor_pos
+          cachedDisplayName: LivingWorld/Rumored Intruder Pos
+        outputConfidenceFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.rumor_confidence
+          cachedDisplayName: LivingWorld/Rumor Confidence
+        outputHasActiveBeliefFact:
+          library: {fileID: 0}
+          keyId: 
+          cachedDisplayName: 
+        minActiveConfidence: 0.12
+        continuous: 1
+    - rid: 2935744624271556879
       type: {class: ArgMaxUtilitySelectionPolicyModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data: 
-    - rid: 2935744624271556740
+    - rid: 2935744624271556880
       type: {class: FloatFactCurveConsiderationModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data:
         fact:
@@ -92,8 +186,8 @@ MonoBehaviour:
             inWeight: 0
             outWeight: 0
           - serializedVersion: 3
-            time: 0.5
-            value: 0.45
+            time: 0.45
+            value: 0.5
             inSlope: 0
             outSlope: 0
             tangentMode: 0
@@ -113,35 +207,35 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         missingValue: 0
-    - rid: 2935744624271556741
+    - rid: 2935744624271556881
       type: {class: FsmNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data:
         nodeId: combat_hfsm
         isMuted: 0
-        initialStateGuid: d2656a0a
+        initialStateGuid: a7f52cb5
         states:
-        - stateGuid: d2656a0a
+        - stateGuid: a7f52cb5
           displayName: Alert
           isTerminal: 0
           activity:
-            rid: 2935744624271556748
-        - stateGuid: 1d71fc88
+            rid: 2935744624271556889
+        - stateGuid: dfdc0fc3
           displayName: Engage
           isTerminal: 0
           activity:
-            rid: 2935744624271556749
+            rid: 2935744624271556890
         transitions:
-        - fromStateGuid: d2656a0a
-          toStateGuid: 1d71fc88
+        - fromStateGuid: a7f52cb5
+          toStateGuid: dfdc0fc3
           trigger:
-            rid: 2935744624271556750
+            rid: 2935744624271556891
           interruptMode: 0
-        - fromStateGuid: 1d71fc88
-          toStateGuid: d2656a0a
+        - fromStateGuid: dfdc0fc3
+          toStateGuid: a7f52cb5
           trigger:
-            rid: 2935744624271556751
+            rid: 2935744624271556892
           interruptMode: 0
-    - rid: 2935744624271556742
+    - rid: 2935744624271556882
       type: {class: FloatFactCurveConsiderationModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data:
         fact:
@@ -163,8 +257,8 @@ MonoBehaviour:
             inWeight: 0
             outWeight: 0
           - serializedVersion: 3
-            time: 0.4
-            value: 0.55
+            time: 0.35
+            value: 0.58
             inSlope: 0
             outSlope: 0
             tangentMode: 0
@@ -173,7 +267,7 @@ MonoBehaviour:
             outWeight: 0
           - serializedVersion: 3
             time: 1
-            value: 0.95
+            value: 0.96
             inSlope: 0
             outSlope: 0
             tangentMode: 0
@@ -184,17 +278,18 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         missingValue: 0
-    - rid: 2935744624271556743
+    - rid: 2935744624271556883
       type: {class: SequenceNodeModel, ns: Alive.Unity, asm: Alive.Unity}
       data:
         nodeId: investigate_rumor_seq
         isMuted: 0
         failurePolicy: 0
         children:
-        - rid: 2935744624271556752
-        - rid: 2935744624271556753
-        - rid: 2935744624271556754
-    - rid: 2935744624271556744
+        - rid: 2935744624271556893
+        - rid: 2935744624271556894
+        - rid: 2935744624271556895
+        - rid: 2935744624271556896
+    - rid: 2935744624271556884
       type: {class: FloatFactCurveConsiderationModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data:
         fact:
@@ -237,35 +332,49 @@ MonoBehaviour:
           m_PostInfinity: 2
           m_RotationOrder: 4
         missingValue: 0
-    - rid: 2935744624271556745
+    - rid: 2935744624271556885
       type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
       data:
         nodeId: rest_at_post
         isMuted: 0
         durationSeconds: 1
-    - rid: 2935744624271556746
+    - rid: 2935744624271556886
       type: {class: ConstantConsiderationModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data:
         score: 0.42
-    - rid: 2935744624271556747
-      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+    - rid: 2935744624271556887
+      type: {class: SequenceNodeModel, ns: Alive.Unity, asm: Alive.Unity}
       data:
-        nodeId: patrol_step
+        nodeId: patrol_courtyard_seq
         isMuted: 0
-        durationSeconds: 1
-    - rid: 2935744624271556748
-      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+        failurePolicy: 0
+        children:
+        - rid: 2935744624271556897
+        - rid: 2935744624271556898
+        - rid: 2935744624271556899
+    - rid: 2935744624271556888
+      type: {class: Physics3DSpatialProvider, ns: Alive.Unity.Navigation, asm: Alive.Unity.Navigation}
       data:
-        nodeId: scan_perimeter
-        isMuted: 0
-        durationSeconds: 1
-    - rid: 2935744624271556749
-      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+        eyeHeight: 0.9
+    - rid: 2935744624271556889
+      type: {class: ParallelNodeModel, ns: Alive.Unity, asm: Alive.Unity}
       data:
-        nodeId: engage_intruder
+        nodeId: alert_chase_and_gossip
         isMuted: 0
-        durationSeconds: 1
-    - rid: 2935744624271556750
+        completionPolicy: 0
+        children:
+        - rid: 2935744624271556900
+        - rid: 2935744624271556901
+    - rid: 2935744624271556890
+      type: {class: ParallelNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: engage_chase_and_call
+        isMuted: 0
+        completionPolicy: 0
+        children:
+        - rid: 2935744624271556902
+        - rid: 2935744624271556903
+    - rid: 2935744624271556891
       type: {class: BoolFactTriggerModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data:
         fact:
@@ -273,7 +382,7 @@ MonoBehaviour:
           keyId: lw.has_target
           cachedDisplayName: LivingWorld/Direct Visual Contact
         expectedValue: 1
-    - rid: 2935744624271556751
+    - rid: 2935744624271556892
       type: {class: BoolFactTriggerModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data:
         fact:
@@ -281,35 +390,12 @@ MonoBehaviour:
           keyId: lw.has_target
           cachedDisplayName: LivingWorld/Direct Visual Contact
         expectedValue: 0
-    - rid: 2935744624271556752
-      type: {class: SyncVector3BeliefNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
-      data:
-        nodeId: sync_intruder_belief
-        isMuted: 0
-        beliefKey:
-          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
-          keyId: lw.intruder_pos
-          cachedDisplayName: LivingWorld/Suspected Intruder Pos
-        outputPositionFact:
-          library: {fileID: 0}
-          keyId: 
-          cachedDisplayName: 
-        outputConfidenceFact:
-          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
-          keyId: lw.rumor_confidence
-          cachedDisplayName: LivingWorld/Rumor Confidence
-        outputHasActiveBeliefFact:
-          library: {fileID: 0}
-          keyId: 
-          cachedDisplayName: 
-        minActiveConfidence: 0.1
-        continuous: 0
-    - rid: 2935744624271556753
+    - rid: 2935744624271556893
       type: {class: ShareBeliefsNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
       data:
         nodeId: gossip_to_squad
         isMuted: 0
-        shareRadius: 14
+        shareRadius: 14.5
         useRadioUnlimitedRange: 0
         sameFactionOnly: 1
         confidenceRetention: 0.78
@@ -317,9 +403,134 @@ MonoBehaviour:
         minConfidenceToShare: 0.15
         repeatIntervalSeconds: 1
         continuous: 0
-    - rid: 2935744624271556754
+    - rid: 2935744624271556894
+      type: {class: NavigateToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: move_to_rumor
+        isMuted: 0
+        destinationFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.rumor_pos
+          cachedDisplayName: LivingWorld/Rumored Intruder Pos
+        speedOverride: 0
+        arrivalRadius: 1.15
+        sampleRadius: 3
+        intentPriority: 35
+        maxExpansionsPerTick: 256
+        completeOnArrival: 1
+    - rid: 2935744624271556895
       type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
       data:
         nodeId: search_area
         isMuted: 0
         durationSeconds: 1
+    - rid: 2935744624271556896
+      type: {class: RefuteVector3BeliefNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: refute_empty_spot
+        isMuted: 0
+        beliefKey:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.intruder_pos
+          cachedDisplayName: LivingWorld/Suspected Intruder Pos
+        optionalCancelIfTrueFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.has_target
+          cachedDisplayName: LivingWorld/Direct Visual Contact
+        broadcastRefutation: 1
+        broadcastRadius: 18
+    - rid: 2935744624271556897
+      type: {class: SampleNavDomainPointNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: pick_patrol_point
+        isMuted: 0
+        optionalAnchorFact:
+          library: {fileID: 0}
+          keyId: 
+          cachedDisplayName: 
+        outputPointFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.patrol_pos
+          cachedDisplayName: LivingWorld/Patrol Waypoint
+        minRadius: 3.5
+        maxRadius: 8.5
+        verticalSpan: 1.5
+        sample2DXY: 0
+        maxAttempts: 6
+    - rid: 2935744624271556898
+      type: {class: NavigateToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: walk_patrol_route
+        isMuted: 0
+        destinationFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.patrol_pos
+          cachedDisplayName: LivingWorld/Patrol Waypoint
+        speedOverride: 0
+        arrivalRadius: 0.9
+        sampleRadius: 3
+        intentPriority: 35
+        maxExpansionsPerTick: 256
+        completeOnArrival: 1
+    - rid: 2935744624271556899
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: patrol_step
+        isMuted: 0
+        durationSeconds: 1
+    - rid: 2935744624271556900
+      type: {class: NavigateToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: alert_pursue_last_known
+        isMuted: 0
+        destinationFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.rumor_pos
+          cachedDisplayName: LivingWorld/Rumored Intruder Pos
+        speedOverride: 0
+        arrivalRadius: 1.1
+        sampleRadius: 3
+        intentPriority: 35
+        maxExpansionsPerTick: 256
+        completeOnArrival: 0
+    - rid: 2935744624271556901
+      type: {class: ShareBeliefsNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: alert_broadcast_gossip
+        isMuted: 0
+        shareRadius: 14.5
+        useRadioUnlimitedRange: 0
+        sameFactionOnly: 1
+        confidenceRetention: 0.8
+        maxHops: 3
+        minConfidenceToShare: 0.15
+        repeatIntervalSeconds: 1.2
+        continuous: 1
+    - rid: 2935744624271556902
+      type: {class: NavigateToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: engage_pursue_intruder
+        isMuted: 0
+        destinationFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.intruder_pos
+          cachedDisplayName: LivingWorld/Suspected Intruder Pos
+        speedOverride: 0
+        arrivalRadius: 1.4
+        sampleRadius: 3
+        intentPriority: 35
+        maxExpansionsPerTick: 256
+        completeOnArrival: 0
+    - rid: 2935744624271556903
+      type: {class: ShareBeliefsNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: engage_broadcast_gossip
+        isMuted: 0
+        shareRadius: 14.5
+        useRadioUnlimitedRange: 0
+        sameFactionOnly: 1
+        confidenceRetention: 0.85
+        maxHops: 3
+        minConfidenceToShare: 0.15
+        repeatIntervalSeconds: 1
+        continuous: 1

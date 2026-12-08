@@ -79,6 +79,150 @@
             },
             "note": "",
             "collapsed": false
+        },
+        {
+            "nodeKey": "root/sensors_and_beliefs#0/guard_vision#0",
+            "position": {
+                "x": 840.0,
+                "y": 48.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/sensors_and_beliefs#0/observe_intruder_belief#1",
+            "position": {
+                "x": 840.0,
+                "y": 146.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/sensors_and_beliefs#0/sync_intruder_belief#2",
+            "position": {
+                "x": 840.0,
+                "y": 244.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/sensors_and_beliefs#0",
+            "position": {
+                "x": 444.0,
+                "y": 146.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/combat_hfsm#0",
+            "position": {
+                "x": 840.0,
+                "y": 342.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/investigate_rumor_seq#1/gossip_to_squad#0",
+            "position": {
+                "x": 1236.0,
+                "y": 440.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/investigate_rumor_seq#1/move_to_rumor#1",
+            "position": {
+                "x": 1236.0,
+                "y": 538.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/investigate_rumor_seq#1/search_area#2",
+            "position": {
+                "x": 1236.0,
+                "y": 636.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/investigate_rumor_seq#1/refute_empty_spot#3",
+            "position": {
+                "x": 1236.0,
+                "y": 734.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/investigate_rumor_seq#1",
+            "position": {
+                "x": 840.0,
+                "y": 587.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/rest_at_post#2",
+            "position": {
+                "x": 840.0,
+                "y": 832.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/patrol_courtyard_seq#3/pick_patrol_point#0",
+            "position": {
+                "x": 1236.0,
+                "y": 930.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/patrol_courtyard_seq#3/walk_patrol_route#1",
+            "position": {
+                "x": 1236.0,
+                "y": 1028.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/patrol_courtyard_seq#3/patrol_step#2",
+            "position": {
+                "x": 1236.0,
+                "y": 1126.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1/patrol_courtyard_seq#3",
+            "position": {
+                "x": 840.0,
+                "y": 1028.0
+            },
+            "note": "",
+            "collapsed": false
+        },
+        {
+            "nodeKey": "root/guard_utility_brain#1",
+            "position": {
+                "x": 444.0,
+                "y": 697.25
+            },
+            "note": "",
+            "collapsed": false
         }
     ],
     "cameras": [

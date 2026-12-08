@@ -86,7 +86,7 @@ namespace Alive.Unity.Navigation
             public Vector3 ApplyEyeHeight(Vector3 basePosition, float eyeHeight)
                 => basePosition + Vector3.up * (eyeHeight > 0f ? eyeHeight : _eyeHeight);
 
-            public Vector3 GetForwardDirection(Transform transform) => transform.forward;
+            public Vector3 GetForwardDirection(Transform transform) => transform != null ? transform.forward : Vector3.forward;
         }
     }
 
@@ -146,7 +146,7 @@ namespace Alive.Unity.Navigation
             public Vector3 ApplyEyeHeight(Vector3 basePosition, float eyeHeight) => basePosition;
 
             public Vector3 GetForwardDirection(Transform transform)
-                => _useRightAsForward ? transform.right : transform.up;
+                => transform != null ? (_useRightAsForward ? transform.right : transform.up) : (_useRightAsForward ? Vector3.right : Vector3.up);
         }
     }
 }

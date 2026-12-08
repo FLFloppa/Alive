@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ccfcfd717f85f5b4c94f069119978349, type: 3}
+  m_Name: LivingWorldIntruderBlueprint
+  m_EditorClassIdentifier: Alive.Unity::Alive.Unity.AliveBlueprintAsset
+  rootNode:
+    rid: 2935744624271556868
+  references:
+    version: 2
+    RefIds:
+    - rid: 2935744624271556868
+      type: {class: RepeatForeverNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: intruder_loop
+        isMuted: 0
+        child:
+          rid: 2935744624271556869
+        stopOnChildFailure: 0
+    - rid: 2935744624271556869
+      type: {class: SequenceNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: intruder_evade_seq
+        isMuted: 0
+        failurePolicy: 0
+        children:
+        - rid: 2935744624271556870
+        - rid: 2935744624271556871
+        - rid: 2935744624271556872
+    - rid: 2935744624271556870
+      type: {class: SampleNavDomainPointNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: intruder_pick_hideout
+        isMuted: 0
+        optionalAnchorFact:
+          library: {fileID: 0}
+          keyId: 
+          cachedDisplayName: 
+        outputPointFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.patrol_pos
+          cachedDisplayName: LivingWorld/Patrol Waypoint
+        minRadius: 5.5
+        maxRadius: 11.5
+        verticalSpan: 1.5
+        sample2DXY: 0
+        maxAttempts: 6
+    - rid: 2935744624271556871
+      type: {class: NavigateToFactNodeModel, ns: Alive.Unity.Authoring, asm: Alive.Unity.Authoring}
+      data:
+        nodeId: intruder_sneak_to_cover
+        isMuted: 0
+        destinationFact:
+          library: {fileID: 11400000, guid: 33f4fb58d80bd704088cf0655e5f630e, type: 2}
+          keyId: lw.patrol_pos
+          cachedDisplayName: LivingWorld/Patrol Waypoint
+        speedOverride: 0
+        arrivalRadius: 0.85
+        sampleRadius: 3
+        intentPriority: 35
+        maxExpansionsPerTick: 256
+        completeOnArrival: 1
+    - rid: 2935744624271556872
+      type: {class: DelayNodeModel, ns: Alive.Unity, asm: Alive.Unity}
+      data:
+        nodeId: intruder_peek_pause
+        isMuted: 0
+        durationSeconds: 1

@@ -162,6 +162,11 @@ namespace Alive.Unity.Authoring
 
                 private ActivityStatus Scan(in TickContext tick)
                 {
+                    if (_body.Transform == null)
+                    {
+                        return ActivityStatus.Running;
+                    }
+
                     Vector3 eye = EyePosition;
                     Vector3 fwd = Forward;
                     int count = _physics.OverlapRadius(eye, _radius, _targetMask, _body.Transform, _contacts);
@@ -242,28 +247,39 @@ namespace Alive.Unity.Authoring
             public ThreatMirrorDef(NodeId id, FactKey<bool> hasKey, FactKey<float> distKey, FactKey<float> threatKey, float radius)
                 => (Id, _hasKey, _distKey, _threatKey, _radius) = (id, hasKey, distKey, threatKey, Mathf.Max(1f, radius));
 
-            public IActivityInstance Bind(IBindContext ctx) => new Inst(
-                ctx.CurrentPath,
-                ctx.Knowledge.BindRead(_hasKey),
-                ctx.Knowledge.BindRead(_distKey),
-                ctx.Knowledge.BindWrite(_threatKey),
-                _radius);
+            public IActivityInstance Bind(IBindContext ctx)
+            {
+                ctx.Capabilities.TryResolve<IUnityTransformCapability>(out var body);
+                return new Inst(
+                    ctx.CurrentPath,
+                    body,
+                    ctx.Knowledge.BindRead(_hasKey),
+                    ctx.Knowledge.BindRead(_distKey),
+                    ctx.Knowledge.BindWrite(_threatKey),
+                    _radius);
+            }
 
             private sealed class Inst : ActivityInstanceBase
             {
+                private readonly IUnityTransformCapability? _body;
                 private readonly FactReader<bool> _has;
                 private readonly FactReader<float> _dist;
                 private readonly FactWriter<float> _threat;
                 private readonly float _radius;
 
-                public Inst(NodePath p, FactReader<bool> h, FactReader<float> d, FactWriter<float> t, float r) : base(p)
-                    => (_has, _dist, _threat, _radius) = (h, d, t, r);
+                public Inst(NodePath p, IUnityTransformCapability? body, FactReader<bool> h, FactReader<float> d, FactWriter<float> t, float r) : base(p)
+                    => (_body, _has, _dist, _threat, _radius) = (body, h, d, t, r);
 
                 protected override ActivityStatus OnEnter(in TickContext tick) => Step(tick.Time.DeltaSeconds);
                 protected override ActivityStatus OnTick(in TickContext tick) => Step(tick.Time.DeltaSeconds);
 
                 private ActivityStatus Step(float dt)
                 {
+                    if (_body != null && _body.Transform == null)
+                    {
+                        return ActivityStatus.Running;
+                    }
+
                     if (_has.GetOrDefault())
                     {
                         float d = _dist.GetOrDefault(_radius);
